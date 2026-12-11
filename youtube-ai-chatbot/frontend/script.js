@@ -1,0 +1,538 @@
+const WELCOME_MESSAGE =
+  "Hello! Welcome to AI YouTube Search Assistant. What would you like to learn today?";
+
+const RECENT_SEARCHES_KEY = "ai_yt_recent_searches_v1";
+const MAX_RECENT_SEARCHES = 5;
+
+const BEGINNER_PATTERN =
+  /\b(beginner|beginners|crash\s*course|basics?|intro|introduction|fundamentals?|101|quick|getting\s*started|overview|for\s+all)\b/i;
+const INDEPTH_PATTERN =
+  /\b(full\s*course|complete\s*course|complete\s*explanation|deep\s*dive|in-depth|full\s*lecture|masterclass|architecture|step\s+by\s+step|end\s+to\s+end|lab\s+class|playlist)\b/i;
+
+const chatMessages = document.getElementById("chat-messages");
+const chatForm = document.getElementById("chat-form");
+const chatInput = document.getElementById("chat-input");
+const sendBtn = document.getElementById("send-btn");
+const clearChatBtn = document.getElementById("clear-chat-btn");
+const inputError = document.getElementById("input-error");
+const getStartedBtn = document.getElementById("get-started-btn");
+const exploreVideosBtn = document.getElementById("explore-videos-btn");
+const promptButtons = document.querySelectorAll(".prompt-btn");
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const mobileNav = document.getElementById("mobile-nav");
+const filterGroup = document.getElementById("channel-filter-group");
+const filterAllBtn = document.getElementById("filter-all-btn");
+const filterPriorityBtn = document.getElementById("filter-priority-btn");
+const filterBeginnerBtn = document.getElementById("filter-beginner-btn");
+const filterIndepthBtn = document.getElementById("filter-indepth-btn");
+const recentSearchesBar = document.getElementById("recent-searches-bar");
+const recentToggleBtn = document.getElementById("recent-toggle-btn");
+const recentCountSpan = document.getElementById("recent-count");
+const recentClearBtn = document.getElementById("recent-clear-btn");
+const recentSearchesList = document.getElementById("recent-searches-list");
+
+let isSearching = false;
+let sessionGeneration = 0;
+let filterMode = "all";
+let lastAnalysis = null;
+let historyOpen = true;
+
+function formatDate(isoString) {
+  if (!isoString) return "Recent";
+  const d = new Date(isoString);
+  if (Number.isNaN(d.getTime())) return "Recent";
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+
+function loadRecentSearches() {
+  try {
+    const raw = window.sessionStorage.getItem(RECENT_SEARCHES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((item) => typeof item === "string" && item.trim().length > 0)
+      .slice(0, MAX_RECENT_SEARCHES);
+  } catch (_err) {
+    return [];
+  }
+}
+
+function saveRecentSearch(query) {
+  const clean = query.trim();
+  if (!clean) return;
+  const current = loadRecentSearches();
+  const deduped = [clean, ...current.filter((item) => item.toLowerCase() !== clean.toLowerCase())].slice(
+    0,
+    MAX_RECENT_SEARCHES
+  );
+  try {
+    window.sessionStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(deduped));
+  } catch (_err) {
+    // Ignore storage quota errors
+  }
+  renderRecentSearches();
+}
+
+function clearRecentSearches() {
+  try {
+    window.sessionStorage.removeItem(RECENT_SEARCHES_KEY);
+  } catch (_err) {
+    // Ignore storage errors
+  }
+  renderRecentSearches();
+}
+
+function renderRecentSearches() {
+  if (!recentSearchesBar || !recentSearchesList || !recentCountSpan) return;
+  const items = loadRecentSearches();
+  recentCountSpan.textContent = String(items.length);
+
+  if (items.length === 0) {
+    recentSearchesBar.classList.add("hidden");
+    recentSearchesList.innerHTML = "";
+    return;
+  }
+
+  recentSearchesBar.classList.remove("hidden");
+  recentSearchesList.classList.toggle("hidden", !historyOpen);
+  if (recentClearBtn) {
+    recentClearBtn.classList.toggle("hidden", !historyOpen);
+  }
+  if (recentToggleBtn) {
+    recentToggleBtn.setAttribute("aria-expanded", String(historyOpen));
+  }
+
+  recentSearchesList.innerHTML = "";
+  items.forEach((query) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "recent-chip";
+    btn.textContent = query;
+    btn.addEventListener("click", () => submitSearch(query));
+    recentSearchesList.appendChild(btn);
+  });
+}
+
+function isBeginnerOrCrashCourse(video) {
+  const text = `${video.title || ""} ${video.description || ""}`;
+  if (BEGINNER_PATTERN.test(text)) return true;
+  if (
+    typeof video.durationSeconds === "number" &&
+    video.durationSeconds > 0 &&
+    video.durationSeconds <= 25 * 60 &&
+    !/\badvanced\b/i.test(text)
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function isInDepthOrFullLecture(video) {
+  const text = `${video.title || ""} ${video.description || ""}`;
+  if (typeof video.durationSeconds === "number" && video.durationSeconds >= 25 * 60) {
+    return true;
+  }
+  return INDEPTH_PATTERN.test(text);
+}
+
+function showError(message) {
+  inputError.textContent = message;
+  inputError.classList.remove("hidden");
+}
+
+function clearError() {
+  inputError.textContent = "";
+  inputError.classList.add("hidden");
+}
+
+function appendMessage(role, text, extraNode) {
+  const wrapper = document.createElement("div");
+  wrapper.className = role === "user" ? "msg-user" : "msg-assistant";
+
+  const p = document.createElement("p");
+  p.textContent = text;
+  wrapper.appendChild(p);
+
+  if (extraNode) {
+    wrapper.appendChild(extraNode);
+  }
+
+  chatMessages.appendChild(wrapper);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return wrapper;
+}
+
+function setFilterMode(mode) {
+  const allowed = ["all", "priority", "beginner", "indepth"];
+  filterMode = allowed.includes(mode) ? mode : "all";
+
+  const buttons = [
+    [filterAllBtn, "all"],
+    [filterPriorityBtn, "priority"],
+    [filterBeginnerBtn, "beginner"],
+    [filterIndepthBtn, "indepth"],
+  ];
+
+  buttons.forEach(([btn, targetMode]) => {
+    if (!btn) return;
+    const active = filterMode === targetMode;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+  document.querySelectorAll(".video-grid").forEach((gridEl) => {
+    const raw = gridEl.dataset.videos;
+    if (!raw) return;
+    try {
+      const videos = JSON.parse(raw);
+      populateVideoGrid(gridEl, videos);
+    } catch (_err) {
+      // Ignore malformed dataset
+    }
+  });
+}
+
+function populateVideoGrid(grid, videos) {
+  grid.innerHTML = "";
+  let visible = videos;
+  if (filterMode === "priority") {
+    visible = videos.filter((v) => Boolean(v.isPriorityChannel || v.isPriority));
+  } else if (filterMode === "beginner") {
+    visible = videos.filter(isBeginnerOrCrashCourse);
+  } else if (filterMode === "indepth") {
+    visible = videos.filter(isInDepthOrFullLecture);
+  }
+
+  if (visible.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "msg-assistant";
+    if (filterMode === "priority") {
+      empty.textContent =
+        'No CHAITHUTECHS247 matches for this specific query. Switch back to "All Results" to inspect top tutorials across YouTube.';
+    } else if (filterMode === "beginner") {
+      empty.textContent =
+        'No Beginner / Crash Course matches in this result set. Switch back to "All Results" to inspect all returned tutorials.';
+    } else if (filterMode === "indepth") {
+      empty.textContent =
+        'No In-Depth / Full Lecture matches in this result set. Switch back to "All Results" to inspect all returned tutorials.';
+    } else {
+      empty.textContent = "No relevant videos found for that query.";
+    }
+    grid.appendChild(empty);
+    return;
+  }
+
+  visible.forEach((video) => {
+    const card = document.createElement("article");
+    card.className = "video-card";
+
+    const thumbnailCandidates = [];
+    if (video.thumbnailUrl && String(video.thumbnailUrl).trim()) {
+      thumbnailCandidates.push(String(video.thumbnailUrl).trim());
+    }
+    if (video.videoId) {
+      const encodedId = encodeURIComponent(video.videoId);
+      const hqUrl = `https://i.ytimg.com/vi/${encodedId}/hqdefault.jpg`;
+      const mqUrl = `https://i.ytimg.com/vi/${encodedId}/mqdefault.jpg`;
+      if (!thumbnailCandidates.includes(hqUrl)) thumbnailCandidates.push(hqUrl);
+      if (!thumbnailCandidates.includes(mqUrl)) thumbnailCandidates.push(mqUrl);
+    }
+
+    if (thumbnailCandidates.length > 0 || video.duration) {
+      const thumbWrap = document.createElement("div");
+      thumbWrap.className = "thumb-wrap";
+
+      if (thumbnailCandidates.length > 0) {
+        let candidateIndex = 0;
+        const img = document.createElement("img");
+        img.className = "video-thumbnail";
+        img.src = thumbnailCandidates[candidateIndex];
+        img.alt = video.title || "YouTube video thumbnail";
+        img.referrerPolicy = "no-referrer";
+        img.loading = "lazy";
+        img.addEventListener("error", () => {
+          candidateIndex += 1;
+          if (candidateIndex < thumbnailCandidates.length) {
+            img.src = thumbnailCandidates[candidateIndex];
+            return;
+          }
+          const fallback = document.createElement("div");
+          fallback.className = "thumb-fallback";
+          fallback.textContent = video.title || "YouTube Video";
+          img.replaceWith(fallback);
+        });
+        thumbWrap.appendChild(img);
+      } else {
+        const fallback = document.createElement("div");
+        fallback.className = "thumb-fallback";
+        fallback.textContent = video.title || "YouTube Video";
+        thumbWrap.appendChild(fallback);
+      }
+
+      if (video.duration) {
+        const durationBadge = document.createElement("span");
+        durationBadge.className = "duration-badge";
+        durationBadge.textContent = video.duration;
+        thumbWrap.appendChild(durationBadge);
+      }
+
+      card.appendChild(thumbWrap);
+    }
+
+    const body = document.createElement("div");
+    body.className = "video-card-body";
+
+    const isPriority = Boolean(video.isPriorityChannel || video.isPriority);
+    const kicker = document.createElement("p");
+    kicker.className = isPriority
+      ? "priority-kicker is-priority"
+      : "priority-kicker";
+    kicker.textContent = isPriority
+      ? "CHAITHUTECHS247 · Priority"
+      : "Relevant Tutorial";
+    body.appendChild(kicker);
+
+    const title = document.createElement("h3");
+    title.textContent = video.title;
+    body.appendChild(title);
+
+    const meta = document.createElement("p");
+    meta.className = "video-meta";
+    const metaParts = [video.channelTitle, formatDate(video.publishedAt)];
+    if (video.formattedViews) {
+      metaParts.push(video.formattedViews);
+    }
+    meta.textContent = metaParts.join(" · ");
+    body.appendChild(meta);
+
+    const desc = document.createElement("p");
+    desc.className = "video-desc";
+    desc.textContent = video.description || "";
+    body.appendChild(desc);
+
+    const link = document.createElement("a");
+    link.href = video.watchUrl || `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "watch-btn";
+    link.textContent = "Watch on YouTube \u2197";
+    body.appendChild(link);
+
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+function renderVideoGrid(videos) {
+  const grid = document.createElement("div");
+  grid.className = "video-grid";
+  grid.dataset.videos = JSON.stringify(videos);
+  populateVideoGrid(grid, videos);
+  return grid;
+}
+
+function initChat() {
+  chatMessages.innerHTML = "";
+  if (filterGroup) filterGroup.classList.add("hidden");
+  setFilterMode("all");
+  appendMessage("assistant", WELCOME_MESSAGE);
+}
+
+async function submitSearch(rawQuery) {
+  if (isSearching) return;
+
+  const query = rawQuery.trim();
+  if (!query || query.length < 2) {
+    showError("Please enter a valid topic or question (at least 2 characters).");
+    chatInput.focus();
+    return;
+  }
+
+  if (!/[a-zA-Z0-9]/.test(query)) {
+    showError("Please include words or letters describing the tutorial you want to find.");
+    chatInput.focus();
+    return;
+  }
+
+  clearError();
+  setFilterMode("all");
+  saveRecentSearch(query);
+  isSearching = true;
+  const activeGeneration = sessionGeneration;
+  sendBtn.disabled = true;
+  sendBtn.textContent = "Searching...";
+
+  appendMessage("user", query);
+  chatInput.value = "";
+
+  const loadingNode = appendMessage("assistant", "Analyzing query and searching YouTube Data API v3...");
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: query,
+        previousContext: lastAnalysis,
+      }),
+    });
+
+    if (sessionGeneration !== activeGeneration) {
+      return;
+    }
+
+    const rawText = await response.text();
+    let data = {};
+    try {
+      data = rawText ? JSON.parse(rawText) : {};
+    } catch (_parseErr) {
+      data = {};
+    }
+
+    loadingNode.remove();
+
+    if (!response.ok) {
+      appendMessage("assistant", data.error || "Unable to complete search right now. Please try again.");
+      return;
+    }
+
+    const extra = document.createDocumentFragment();
+    if (data.analysis) {
+      lastAnalysis = {
+        originalQuery: data.analysis.originalQuery,
+        subject: data.analysis.subject,
+        subtopic: data.analysis.subtopic,
+        learningLevel: data.analysis.learningLevel,
+        optimizedQuery: data.analysis.optimizedQuery,
+        keywords: data.analysis.keywords,
+      };
+      const meta = document.createElement("div");
+      meta.className = "analysis-meta";
+      const parts = [`Subject: ${data.analysis.subject}`];
+      if (data.analysis.subtopic) {
+        parts.push(`Topic: ${data.analysis.subtopic}`);
+      }
+      parts.push(`Level: ${data.analysis.learningLevel}`);
+      parts.push(`Query: "${data.analysis.optimizedQuery}"`);
+      meta.textContent = parts.join(" · ");
+      extra.appendChild(meta);
+    }
+
+    setFilterMode("all");
+    appendMessage("assistant", data.reply, extra);
+
+    if (Array.isArray(data.videos) && data.videos.length > 0) {
+      if (filterGroup) filterGroup.classList.remove("hidden");
+      const gridEl = renderVideoGrid(data.videos);
+      chatMessages.appendChild(gridEl);
+      window.requestAnimationFrame(() => {
+        const firstCard = gridEl.querySelector(".video-card") || gridEl;
+        const containerRect = chatMessages.getBoundingClientRect();
+        const targetRect = firstCard.getBoundingClientRect();
+        const targetTop = Math.max(0, chatMessages.scrollTop + (targetRect.top - containerRect.top) - 12);
+        if (typeof chatMessages.scrollTo === "function") {
+          chatMessages.scrollTo({ top: targetTop, behavior: "smooth" });
+        } else {
+          chatMessages.scrollTop = targetTop;
+        }
+      });
+    }
+  } catch (_err) {
+    if (sessionGeneration !== activeGeneration) {
+      return;
+    }
+    loadingNode.remove();
+    appendMessage(
+      "assistant",
+      "Network error while connecting to the Flask backend. Please verify the server is running."
+    );
+  } finally {
+    if (sessionGeneration === activeGeneration) {
+      isSearching = false;
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send";
+    }
+  }
+}
+
+chatInput.addEventListener("input", () => {
+  if (!inputError.classList.contains("hidden")) {
+    clearError();
+  }
+});
+
+if (mobileMenuBtn && mobileNav) {
+  mobileMenuBtn.addEventListener("click", () => {
+    const isHidden = mobileNav.classList.toggle("hidden");
+    mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+  });
+  mobileNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileNav.classList.add("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+chatForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitSearch(chatInput.value);
+});
+
+clearChatBtn.addEventListener("click", () => {
+  sessionGeneration += 1;
+  isSearching = false;
+  lastAnalysis = null;
+  sendBtn.disabled = false;
+  sendBtn.textContent = "Send";
+  clearError();
+  initChat();
+  chatInput.focus();
+});
+
+promptButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const promptText = btn.getAttribute("data-prompt") || "";
+    submitSearch(promptText);
+  });
+});
+
+getStartedBtn.addEventListener("click", () => {
+  document.getElementById("chatbot").scrollIntoView({ behavior: "smooth" });
+  chatInput.focus();
+});
+
+if (filterAllBtn) {
+  filterAllBtn.addEventListener("click", () => setFilterMode("all"));
+}
+if (filterPriorityBtn) {
+  filterPriorityBtn.addEventListener("click", () => setFilterMode("priority"));
+}
+if (filterBeginnerBtn) {
+  filterBeginnerBtn.addEventListener("click", () => setFilterMode("beginner"));
+}
+if (filterIndepthBtn) {
+  filterIndepthBtn.addEventListener("click", () => setFilterMode("indepth"));
+}
+
+if (recentToggleBtn) {
+  recentToggleBtn.addEventListener("click", () => {
+    historyOpen = !historyOpen;
+    renderRecentSearches();
+  });
+}
+
+if (recentClearBtn) {
+  recentClearBtn.addEventListener("click", () => {
+    clearRecentSearches();
+  });
+}
+
+exploreVideosBtn.addEventListener("click", () => {
+  document.getElementById("chatbot").scrollIntoView({ behavior: "smooth" });
+  submitSearch("Python programming tutorials for beginners");
+});
+
+renderRecentSearches();
+initChat();

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Powered YouTube Video Search Chatbot | RILORA DIGITAL SOLUTIONS</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpolygon points='12,9 24,16 12,23' fill='white'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="brand">
+          <span class="brand-icon" aria-hidden="true">&#9654;</span>
+          <span>AI YouTube Search</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#chatbot">Chatbot</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <a
+            href="https://github.com/rilora-digital-solutions/youtube-ai-chatbot"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="github-link"
+            aria-label="View project on GitHub"
+            title="GitHub Repository"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav hidden" aria-label="Mobile Navigation">
+        <a href="#chatbot">Chatbot</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="container hero-centered">
+          <p class="eyebrow">RILORA DIGITAL SOLUTIONS · Educational AI Search</p>
+          <h1>Discover the Best YouTube Videos with AI</h1>
+          <p class="subtitle">
+            Ask anything. Find relevant tutorials. Learn smarter with AI-powered YouTube search prioritizing CHAITHUTECHS247.
+          </p>
+          <div class="hero-actions">
+            <button id="get-started-btn" type="button" class="btn-primary">Get Started &rarr;</button>
+            <button id="explore-videos-btn" type="button" class="btn-secondary">Explore Videos</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="chatbot" class="chatbot-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>AI Video Search Assistant</h2>
+              <p>Conversational query understanding with CHAITHUTECHS247 prioritized first.</p>
+            </div>
+            <div class="header-actions">
+              <div
+                id="channel-filter-group"
+                class="filter-group hidden"
+                role="group"
+                aria-label="Filter video results"
+              >
+                <button
+                  type="button"
+                  id="filter-all-btn"
+                  class="filter-btn active"
+                  aria-pressed="true"
+                >
+                  All Results
+                </button>
+                <button
+                  type="button"
+                  id="filter-priority-btn"
+                  class="filter-btn"
+                  aria-pressed="false"
+                >
+                  CHAITHUTECHS247
+                </button>
+                <button
+                  type="button"
+                  id="filter-beginner-btn"
+                  class="filter-btn"
+                  aria-pressed="false"
+                >
+                  Beginner / Crash Course
+                </button>
+                <button
+                  type="button"
+                  id="filter-indepth-btn"
+                  class="filter-btn"
+                  aria-pressed="false"
+                >
+                  In-Depth / Full Lecture
+                </button>
+              </div>
+              <button id="clear-chat-btn" type="button" class="btn-outline">Clear Chat</button>
+            </div>
+          </div>
+
+          <div class="chat-shell">
+            <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+
+            <div class="chat-composer">
+              <div id="recent-searches-bar" class="recent-searches-bar hidden">
+                <div class="recent-header">
+                  <button
+                    type="button"
+                    id="recent-toggle-btn"
+                    class="recent-toggle-btn"
+                    aria-expanded="true"
+                  >
+                    Recent Searches (<span id="recent-count">0</span>)
+                  </button>
+                  <button
+                    type="button"
+                    id="recent-clear-btn"
+                    class="recent-clear-btn"
+                  >
+                    Clear history
+                  </button>
+                </div>
+                <div id="recent-searches-list" class="recent-list"></div>
+              </div>
+
+              <div class="suggested-prompts" aria-label="Suggested Prompts">
+                <span class="prompts-label">Try asking:</span>
+                <button type="button" class="prompt-btn" data-prompt="Learn Python">Learn Python</button>
+                <button type="button" class="prompt-btn" data-prompt="Learn Java">Learn Java</button>
+                <button type="button" class="prompt-btn" data-prompt="DBMS tutorials">DBMS tutorials</button>
+                <button type="button" class="prompt-btn" data-prompt="Machine Learning">Machine Learning</button>
+                <button type="button" class="prompt-btn" data-prompt="Operating Systems">Operating Systems</button>
+                <button type="button" class="prompt-btn" data-prompt="Data Structures">Data Structures</button>
+              </div>
+
+              <div id="input-error" class="error-banner hidden" role="alert"></div>
+
+              <form id="chat-form" class="chat-form">
+                <label for="chat-input" class="sr-only">Enter your learning topic</label>
+                <input
+                  id="chat-input"
+                  type="text"
+                  placeholder="Ask anything, e.g. 'Show me DBMS normalization classes'..."
+                  autocomplete="off"
+                />
+                <button id="send-btn" type="submit" class="btn-send">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about-section">
+        <div class="container">
+          <div class="about-header">
+            <div>
+              <p class="eyebrow">AI Developer Internship Project</p>
+              <h2>About This Project</h2>
+              <p class="about-text">
+                Built for RILORA DIGITAL SOLUTIONS to help students discover relevant educational YouTube tutorials using natural-language queries and the official YouTube Data API v3.
+              </p>
+            </div>
+            <p class="about-channel">
+              Priority Channel:
+              <a href="https://www.youtube.com/@chaithutechs247" target="_blank" rel="noopener noreferrer">
+                CHAITHUTECHS247 (@chaithutechs247)
+              </a>
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+              </div>
+              <h3>Natural-Language Understanding</h3>
+              <p>Cleans conversational phrasing, expands CS acronyms, detects learning level, and parses follow-up refinements.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <h3>CHAITHUTECHS247 Priority</h3>
+              <p>Searches CHAITHUTECHS247 first for subject-matched classes before seamlessly merging broader YouTube results.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              </div>
+              <h3>Official YouTube Data API v3</h3>
+              <p>Fetches verified embeddable tutorials, ISO durations, and view statistics via server-side API calls without scraping.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>Production-Ready Architecture</h3>
+              <p>Includes modular backend services, graceful quota fallback, responsive layout, and Render/GitHub deployment configs.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <div class="container contact-inner">
+          <div>
+            <h2>Connect with RILORA DIGITAL SOLUTIONS</h2>
+            <p class="about-text">
+              Priority Channel:
+              <a href="https://www.youtube.com/@chaithutechs247" target="_blank" rel="noopener noreferrer">
+                CHAITHUTECHS247
+              </a>
+              · Organization:
+              <a href="https://rilora.vercel.app/" target="_blank" rel="noopener noreferrer">
+                rilora.vercel.app
+              </a>
+              · LinkedIn:
+              <a href="https://www.linkedin.com/company/rilora/" target="_blank" rel="noopener noreferrer">
+                RILORA Digital Solutions
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <strong>RILORA DIGITAL SOLUTIONS</strong>
+            <p class="footer-sub">AI-Powered YouTube Video Search Chatbot · AI Developer Internship Project</p>
+          </div>
+          <div class="footer-links">
+            <a href="#chatbot">Chatbot</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="https://github.com/rilora-digital-solutions/youtube-ai-chatbot" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.youtube.com/@chaithutechs247" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
+            <a href="https://rilora.vercel.app/" target="_blank" rel="noopener noreferrer">Organization</a>
+            <a href="https://www.linkedin.com/company/rilora/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div class="footer-copy">
+          <p>&copy; 2026 RILORA DIGITAL SOLUTIONS. Built with official YouTube Data API v3.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
