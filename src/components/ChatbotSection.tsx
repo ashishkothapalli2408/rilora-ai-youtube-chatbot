@@ -279,10 +279,10 @@ export function ChatbotSection({
         {/* Workspace Toolbar Header */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold tracking-tight text-[#09090B] sm:text-xl">
+            <h2 className="font-display text-lg font-bold tracking-tight text-[#09090B] dark:text-[#F8FAFC] sm:text-xl">
               AI Video Search Assistant
             </h2>
-            <p className="text-xs text-[#52525B] sm:text-sm">
+            <p className="text-xs text-[#52525B] dark:text-[#CBD5E1] sm:text-sm">
               Conversational query understanding with CHAITHUTECHS247 prioritized first.
             </p>
           </div>
@@ -292,16 +292,16 @@ export function ChatbotSection({
               <div
                 role="group"
                 aria-label="Filter video results"
-                className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#E4E4E7] bg-[#F4F4F5] p-1"
+                className="flex flex-wrap items-center gap-2"
               >
                 <button
                   type="button"
                   onClick={() => setFilterMode('all')}
                   aria-pressed={filterMode === 'all'}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                     filterMode === 'all'
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'text-[#52525B] hover:text-[#09090B]'
+                      ? 'pill-3d-active bg-[#2563EB] text-white'
+                      : 'pill-3d border border-[#D4D4D8] bg-white text-[#09090B] hover:border-[#2563EB] hover:text-[#2563EB] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:border-[#93C5FD] dark:hover:text-[#93C5FD]'
                   }`}
                 >
                   All Results
@@ -310,10 +310,10 @@ export function ChatbotSection({
                   type="button"
                   onClick={() => setFilterMode('priority')}
                   aria-pressed={filterMode === 'priority'}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                     filterMode === 'priority'
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'text-[#52525B] hover:text-[#09090B]'
+                      ? 'pill-3d-active bg-[#2563EB] text-white'
+                      : 'pill-3d border border-[#D4D4D8] bg-white text-[#09090B] hover:border-[#2563EB] hover:text-[#2563EB] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:border-[#93C5FD] dark:hover:text-[#93C5FD]'
                   }`}
                 >
                   CHAITHUTECHS247
@@ -322,10 +322,10 @@ export function ChatbotSection({
                   type="button"
                   onClick={() => setFilterMode('beginner')}
                   aria-pressed={filterMode === 'beginner'}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                     filterMode === 'beginner'
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'text-[#52525B] hover:text-[#09090B]'
+                      ? 'pill-3d-active bg-[#2563EB] text-white'
+                      : 'pill-3d border border-[#D4D4D8] bg-white text-[#09090B] hover:border-[#2563EB] hover:text-[#2563EB] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:border-[#93C5FD] dark:hover:text-[#93C5FD]'
                   }`}
                 >
                   Beginner / Crash Course
@@ -334,10 +334,10 @@ export function ChatbotSection({
                   type="button"
                   onClick={() => setFilterMode('indepth')}
                   aria-pressed={filterMode === 'indepth'}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                     filterMode === 'indepth'
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'text-[#52525B] hover:text-[#09090B]'
+                      ? 'pill-3d-active bg-[#2563EB] text-white'
+                      : 'pill-3d border border-[#D4D4D8] bg-white text-[#09090B] hover:border-[#2563EB] hover:text-[#2563EB] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:border-[#93C5FD] dark:hover:text-[#93C5FD]'
                   }`}
                 >
                   In-Depth / Full Lecture
@@ -350,7 +350,7 @@ export function ChatbotSection({
               onClick={handleClearChat}
               disabled={isLoading}
               aria-label="Clear chat history"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-medium text-[#52525B] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:bg-[#F4F4F5] hover:text-[#09090B] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-3d-secondary inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#D4D4D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#52525B] hover:bg-[#F4F4F5] hover:text-[#09090B] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#CBD5E1] dark:hover:bg-[#334155] dark:hover:text-[#F8FAFC] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Clear Chat</span>
@@ -358,8 +358,8 @@ export function ChatbotSection({
           </div>
         </div>
 
-        {/* Main Perplexity-Inspired Elevated White Card */}
-        <div className="overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+        {/* Main Elevated Card */}
+        <div className="surface-3d-panel overflow-hidden rounded-2xl border border-[#D4D4D8] bg-white dark:border-[#334155] dark:bg-[#111827]">
           {/* Chat Transcript Area */}
           <div
             ref={transcriptContainerRef}
@@ -382,7 +382,7 @@ export function ChatbotSection({
                     </div>
                     <div
                       aria-hidden="true"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB]"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB] dark:border-[#1E3A8A] dark:bg-[#1E3A8A]/40 dark:text-[#93C5FD]"
                     >
                       <User className="h-4 w-4" />
                     </div>
@@ -402,7 +402,7 @@ export function ChatbotSection({
                 >
                   <div
                     aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#FAFAFA] text-[#2563EB]"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#FAFAFA] text-[#2563EB] dark:border-[#273449] dark:bg-[#1E293B] dark:text-[#93C5FD]"
                   >
                     <Bot className="h-4 w-4" />
                   </div>
@@ -412,13 +412,13 @@ export function ChatbotSection({
                     <div
                       className={`rounded-2xl rounded-tl-sm border px-4 py-3.5 text-sm leading-relaxed ${
                         msg.error
-                          ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]'
-                          : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#09090B]'
+                          ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-200'
+                          : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#09090B] dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#F8FAFC]'
                       }`}
                     >
                       {msg.error ? (
                         <div className="flex items-start gap-2.5">
-                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
+                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626] dark:text-red-400" aria-hidden="true" />
                           <p>{msg.content}</p>
                         </div>
                       ) : (
@@ -427,24 +427,24 @@ export function ChatbotSection({
 
                       {/* Unboxed Query Analysis Summary */}
                       {msg.analysis && !msg.error && (
-                        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#E4E4E7] pt-2.5 text-xs text-[#71717A]">
+                        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#E4E4E7] pt-2.5 text-xs text-[#71717A] dark:border-[#273449] dark:text-[#94A3B8]">
                           <span>
-                            Subject: <strong className="font-semibold text-[#09090B]">{msg.analysis.subject}</strong>
+                            Subject: <strong className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">{msg.analysis.subject}</strong>
                           </span>
                           {msg.analysis.subtopic && (
                             <>
                               <span aria-hidden="true">·</span>
                               <span>
-                                Topic: <strong className="font-semibold text-[#09090B]">{msg.analysis.subtopic}</strong>
+                                Topic: <strong className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">{msg.analysis.subtopic}</strong>
                               </span>
                             </>
                           )}
                           <span aria-hidden="true">·</span>
                           <span>
-                            Level: <strong className="font-semibold text-[#09090B]">{msg.analysis.learningLevel}</strong>
+                            Level: <strong className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">{msg.analysis.learningLevel}</strong>
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span className="font-mono text-[#2563EB]">
+                          <span className="font-mono text-[#2563EB] dark:text-[#93C5FD]">
                             Query: &ldquo;{msg.analysis.optimizedQuery}&rdquo;
                           </span>
                         </div>
@@ -452,7 +452,7 @@ export function ChatbotSection({
 
                       {/* Optional Preview Catalog Notice */}
                       {msg.notice && (
-                        <p className="mt-2.5 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E]">
+                        <p className="mt-2.5 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E] dark:border-amber-500/35 dark:bg-amber-950/40 dark:text-amber-200">
                           {msg.notice}
                         </p>
                       )}
@@ -465,15 +465,15 @@ export function ChatbotSection({
                           <div
                             ref={isLatestTurn ? latestVideoGridRef : undefined}
                             data-testid="video-results-grid"
-                            className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+                            className="grid grid-cols-1 gap-5 px-0.5 pt-1 pb-2 md:grid-cols-2 lg:grid-cols-3"
                           >
                             {filteredVideos.map((video) => (
                               <VideoCard key={`${msg.id}-${video.videoId}`} video={video} />
                             ))}
                           </div>
                         ) : (
-                          <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 text-sm text-[#52525B]">
-                            <p className="font-semibold text-[#09090B]">
+                          <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 text-sm text-[#52525B] dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#CBD5E1]">
+                            <p className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">
                               {filterMode === 'priority'
                                 ? 'No CHAITHUTECHS247 matches for this specific query.'
                                 : filterMode === 'beginner'
@@ -482,7 +482,7 @@ export function ChatbotSection({
                                     ? 'No In-Depth / Full Lecture matches in this result set.'
                                     : 'No relevant videos found for that query.'}
                             </p>
-                            <p className="mt-1 text-[#71717A]">
+                            <p className="mt-1 text-[#71717A] dark:text-[#94A3B8]">
                               {filterMode !== 'all'
                                 ? 'Switch back to "All Results" to inspect all returned tutorials.'
                                 : 'Try a clearer subject keyword like "Python beginners", "DBMS normalization", or "Operating Systems".'}
@@ -501,18 +501,18 @@ export function ChatbotSection({
               <div className="flex items-start gap-3" aria-label="Searching for videos">
                 <div
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB]"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB] dark:border-[#1E3A8A] dark:bg-[#1E3A8A]/40 dark:text-[#93C5FD]"
                 >
                   <Bot className="h-4 w-4" />
                 </div>
-                <div className="rounded-2xl rounded-tl-sm border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 text-sm text-[#52525B]">
+                <div className="rounded-2xl rounded-tl-sm border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 text-sm text-[#52525B] dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#CBD5E1]">
                   <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1" aria-hidden="true">
                       <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#2563EB] [animation-delay:-0.3s]" />
                       <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#2563EB]/75 [animation-delay:-0.15s]" />
                       <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#2563EB]/50" />
                     </div>
-                    <span className="font-medium text-[#09090B]">
+                    <span className="font-medium text-[#09090B] dark:text-[#F8FAFC]">
                       {PROGRESS_STEPS[progressStepIndex]}…
                     </span>
                   </div>
@@ -522,33 +522,33 @@ export function ChatbotSection({
           </div>
 
           {/* Bottom Prompt Composer */}
-          <div className="border-t border-[#E4E4E7] bg-[#FAFAFA] p-4 sm:p-5">
+          <div className="border-t border-[#E4E4E7] bg-[#FAFAFA] p-4 sm:p-5 dark:border-[#273449] dark:bg-[#0F172A]">
             {/* Compact Collapsible Session Search History */}
             {recentSearches.length > 0 && (
               <div
                 data-testid="recent-searches-bar"
-                className="mb-3 rounded-xl border border-[#E4E4E7] bg-white px-3.5 py-2"
+                className="mb-3 rounded-xl border border-[#E4E4E7] bg-white px-3.5 py-2 dark:border-[#273449] dark:bg-[#111827]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setHistoryOpen((prev) => !prev)}
                     aria-expanded={historyOpen}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] hover:text-[#09090B] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] hover:text-[#09090B] dark:text-[#CBD5E1] dark:hover:text-[#F8FAFC] cursor-pointer"
                   >
-                    <History className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+                    <History className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#93C5FD]" aria-hidden="true" />
                     <span>Recent Searches ({recentSearches.length})</span>
                     {historyOpen ? (
-                      <ChevronUp className="h-3.5 w-3.5 text-[#71717A]" aria-hidden="true" />
+                      <ChevronUp className="h-3.5 w-3.5 text-[#71717A] dark:text-[#94A3B8]" aria-hidden="true" />
                     ) : (
-                      <ChevronDown className="h-3.5 w-3.5 text-[#71717A]" aria-hidden="true" />
+                      <ChevronDown className="h-3.5 w-3.5 text-[#71717A] dark:text-[#94A3B8]" aria-hidden="true" />
                     )}
                   </button>
                   {historyOpen && (
                     <button
                       type="button"
                       onClick={() => setRecentSearches(clearRecentSearches())}
-                      className="text-[11px] font-medium text-[#71717A] hover:text-[#09090B] cursor-pointer"
+                      className="text-[11px] font-medium text-[#71717A] hover:text-[#09090B] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] cursor-pointer"
                     >
                       Clear history
                     </button>
@@ -556,14 +556,14 @@ export function ChatbotSection({
                 </div>
 
                 {historyOpen && (
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
                     {recentSearches.map((item) => (
                       <button
                         key={item}
                         type="button"
                         disabled={isLoading}
                         onClick={() => void submitQuery(item)}
-                        className="rounded-full border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#52525B] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB] disabled:opacity-50 cursor-pointer"
+                        className="pill-3d rounded-full border border-[#D4D4D8] bg-[#FAFAFA] px-3 py-1 text-xs font-semibold text-[#09090B] hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:border-[#93C5FD] dark:hover:bg-[#1E3A8A]/40 dark:hover:text-[#93C5FD] disabled:opacity-50 cursor-pointer"
                       >
                         {item}
                       </button>
@@ -574,15 +574,15 @@ export function ChatbotSection({
             )}
 
             {/* Suggested Topic Chips */}
-            <div className="mb-3.5 flex flex-wrap items-center gap-2">
-              <span className="mr-0.5 text-xs font-medium text-[#71717A]">Try asking:</span>
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <span className="mr-0.5 text-xs font-semibold text-[#52525B] dark:text-[#94A3B8]">Try asking:</span>
               {SUGGESTED_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   disabled={isLoading}
                   onClick={() => void submitQuery(prompt)}
-                  className="min-h-[32px] rounded-full border border-[#E4E4E7] bg-white px-3 py-1 text-xs font-medium text-[#52525B] shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors duration-150 hover:border-[#2563EB] hover:text-[#2563EB] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="pill-3d min-h-[34px] rounded-full border border-[#D4D4D8] bg-white px-3.5 py-1 text-xs font-semibold text-[#2563EB] hover:border-[#2563EB] hover:bg-[#EFF6FF] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#93C5FD] dark:hover:border-[#93C5FD] dark:hover:bg-[#1E3A8A]/35 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {prompt}
                 </button>
@@ -593,17 +593,17 @@ export function ChatbotSection({
             {inputError && (
               <div
                 role="alert"
-                className="mb-3 flex items-center gap-2 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-xs text-[#991B1B]"
+                className="mb-3 flex items-center gap-2 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-xs text-[#991B1B] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-200"
               >
-                <AlertCircle className="h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#DC2626] dark:text-red-400" aria-hidden="true" />
                 <span>{inputError}</span>
               </div>
             )}
 
-            {/* Perplexity-Style Pill Input Box with Embedded Send Button */}
+            {/* Pill Input Box with Embedded Send Button */}
             <form
               onSubmit={handleFormSubmit}
-              className="flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white p-1.5 pl-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/15"
+              className="flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white p-1.5 pl-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/15 dark:border-[#273449] dark:bg-[#111827] dark:focus-within:border-[#93C5FD]"
             >
               <label htmlFor="chat-query-input" className="sr-only">
                 Search educational YouTube videos
@@ -620,13 +620,13 @@ export function ChatbotSection({
                 onKeyDown={handleKeyDown}
                 disabled={isLoading}
                 placeholder="Ask anything, e.g. 'Find Python programming tutorials for beginners'..."
-                className="min-h-[40px] min-w-0 flex-1 bg-transparent text-sm text-[#09090B] placeholder:text-[#71717A] focus:outline-none disabled:opacity-60"
+                className="min-h-[40px] min-w-0 flex-1 bg-transparent text-sm text-[#09090B] placeholder:text-[#71717A] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] focus:outline-none disabled:opacity-60"
               />
 
               <button
                 type="submit"
                 disabled={isLoading}
-                className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-1.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#1D4ED8] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
+                className="btn-3d-primary inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-5 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>{isLoading ? 'Searching…' : 'Send'}</span>
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />

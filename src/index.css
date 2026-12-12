@@ -1,9 +1,31 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, .dark-theme, .dark-theme *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --tactile-inset: rgba(255, 255, 255, 0.95);
+  --tactile-inset-soft: rgba(255, 255, 255, 0.78);
+  --tactile-lip: #D4D4D8;
+  --tactile-lip-hover: #A1A1AA;
+  --tactile-shadow: rgba(9, 9, 11, 0.1);
+  --tactile-shadow-hover: rgba(9, 9, 11, 0.16);
+  --emerald-lip: #A7F3D0;
+}
+
+html.dark,
+body.dark-theme {
+  --tactile-inset: rgba(255, 255, 255, 0.12);
+  --tactile-inset-soft: rgba(255, 255, 255, 0.08);
+  --tactile-lip: #020617;
+  --tactile-lip-hover: #000000;
+  --tactile-shadow: rgba(0, 0, 0, 0.45);
+  --tactile-shadow-hover: rgba(0, 0, 0, 0.65);
+  --emerald-lip: #064E3B;
 }
 
 @layer base {
@@ -14,20 +36,175 @@
     color: #09090B;
   }
 
+  html.dark,
+  body.dark-theme {
+    color-scheme: dark;
+    background-color: #090D16;
+    color: #F8FAFC;
+  }
+
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
+#themeToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  visibility: visible;
+  opacity: 1;
+  z-index: 20;
+}
+
+/* Tactile 3D Surfaces, Buttons, Pills & Cards */
+.surface-3d-panel {
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset),
+    0 4px 0 var(--tactile-lip),
+    0 14px 28px -8px var(--tactile-shadow);
+}
+
+.card-3d {
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset),
+    0 4px 0 var(--tactile-lip),
+    0 10px 20px -6px var(--tactile-shadow);
+  backface-visibility: hidden;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-3d:hover {
+  transform: perspective(1000px) translateY(-4px) rotateX(1.5deg);
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset),
+    0 7px 0 var(--tactile-lip-hover),
+    0 20px 30px -8px var(--tactile-shadow-hover);
+}
+
+.btn-3d-primary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 0 #1d4ed8,
+    0 8px 16px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 120ms ease;
+}
+
+.btn-3d-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 6px 0 #1d4ed8,
+    0 12px 22px rgba(29, 78, 216, 0.28);
+}
+
+.btn-3d-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 0 #1d4ed8,
+    0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.btn-3d-secondary {
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset),
+    0 4px 0 var(--tactile-lip),
+    0 8px 16px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.btn-3d-secondary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset),
+    0 6px 0 var(--tactile-lip-hover),
+    0 12px 20px var(--tactile-shadow);
+}
+
+.btn-3d-secondary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset-soft),
+    0 1px 0 var(--tactile-lip),
+    0 2px 4px var(--tactile-shadow);
+}
+
+.pill-3d {
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset-soft),
+    0 3px 0 var(--tactile-lip),
+    0 5px 10px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 120ms ease,
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.pill-3d:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset),
+    0 5px 0 var(--tactile-lip-hover),
+    0 8px 14px var(--tactile-shadow);
+}
+
+.pill-3d:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset-soft),
+    0 1px 0 var(--tactile-lip);
+}
+
+.pill-3d-active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 0 #1d4ed8,
+    0 8px 16px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 120ms ease;
+}
+
+.pill-3d-active:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 5px 0 #1d4ed8,
+    0 10px 18px rgba(29, 78, 216, 0.26);
+}
+
+.pill-3d-active:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 0 #1d4ed8;
+}
+
+.badge-3d-emerald {
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset-soft),
+    0 2px 0 var(--emerald-lip);
+}
+
+.icon-block-3d {
+  box-shadow:
+    inset 0 1px 0 var(--tactile-inset-soft),
+    0 3px 0 var(--tactile-lip);
 }
 
 .tabular-nums {
@@ -41,4 +218,33 @@
 .video-thumbnail {
   aspect-ratio: 16 / 9;
   object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .card-3d,
+  .btn-3d-primary,
+  .btn-3d-secondary,
+  .pill-3d,
+  .pill-3d-active {
+    transition: none !important;
+  }
+  .card-3d:hover,
+  .btn-3d-primary:hover,
+  .btn-3d-primary:active,
+  .btn-3d-secondary:hover,
+  .btn-3d-secondary:active,
+  .pill-3d:hover,
+  .pill-3d:active,
+  .pill-3d-active:hover,
+  .pill-3d-active:active {
+    transform: none !important;
+  }
 }

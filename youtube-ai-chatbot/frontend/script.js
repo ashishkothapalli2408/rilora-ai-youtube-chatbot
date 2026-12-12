@@ -2,6 +2,7 @@ const WELCOME_MESSAGE =
   "Hello! Welcome to AI YouTube Search Assistant. What would you like to learn today?";
 
 const RECENT_SEARCHES_KEY = "ai_yt_recent_searches_v1";
+const THEME_STORAGE_KEY = "ai_yt_theme";
 const MAX_RECENT_SEARCHES = 5;
 
 const BEGINNER_PATTERN =
@@ -30,6 +31,54 @@ const recentToggleBtn = document.getElementById("recent-toggle-btn");
 const recentCountSpan = document.getElementById("recent-count");
 const recentClearBtn = document.getElementById("recent-clear-btn");
 const recentSearchesList = document.getElementById("recent-searches-list");
+const themeToggleBtn = document.getElementById("themeToggleBtn");
+const themeToggleIcon = document.getElementById("theme-toggle-icon");
+const themeToggleLabel = document.getElementById("theme-toggle-label");
+const feedbackForm = document.getElementById("feedback-form");
+const feedbackStatus = document.getElementById("feedback-status");
+
+const SUN_ICON_SVG =
+  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+const MOON_ICON_SVG =
+  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+function syncThemeUI(isDark) {
+  document.documentElement.classList.toggle("dark", isDark);
+  if (themeToggleBtn) {
+    themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+    themeToggleBtn.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+  }
+  if (themeToggleIcon) {
+    themeToggleIcon.innerHTML = isDark ? SUN_ICON_SVG : MOON_ICON_SVG;
+  }
+  if (themeToggleLabel) {
+    themeToggleLabel.textContent = isDark ? "Light Mode" : "Dark Mode";
+  }
+}
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark-theme", isDark);
+  syncThemeUI(isDark);
+}
+
+function initTheme() {
+  let saved = null;
+  try {
+    saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+  } catch (_err) {
+    saved = null;
+  }
+  const prefersDark =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const initialTheme =
+    saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+  applyTheme(initialTheme);
+}
 
 let isSearching = false;
 let sessionGeneration = 0;
@@ -107,7 +156,7 @@ function renderRecentSearches() {
   items.forEach((query) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "recent-chip";
+    btn.className = "recent-chip pill-3d";
     btn.textContent = query;
     btn.addEventListener("click", () => submitSearch(query));
     recentSearchesList.appendChild(btn);
@@ -178,6 +227,8 @@ function setFilterMode(mode) {
     if (!btn) return;
     const active = filterMode === targetMode;
     btn.classList.toggle("active", active);
+    btn.classList.toggle("pill-3d-active", active);
+    btn.classList.toggle("pill-3d", !active);
     btn.setAttribute("aria-pressed", String(active));
   });
 
@@ -225,7 +276,7 @@ function populateVideoGrid(grid, videos) {
 
   visible.forEach((video) => {
     const card = document.createElement("article");
-    card.className = "video-card";
+    card.className = "video-card card-3d";
 
     const thumbnailCandidates = [];
     if (video.thumbnailUrl && String(video.thumbnailUrl).trim()) {
@@ -315,7 +366,9 @@ function populateVideoGrid(grid, videos) {
     link.href = video.watchUrl || `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}`;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.className = "watch-btn";
+    link.className = isPriority
+      ? "watch-btn watch-btn-priority btn-3d-primary"
+      : "watch-btn btn-3d-secondary";
     link.textContent = "Watch on YouTube \u2197";
     body.appendChild(link);
 
@@ -409,13 +462,47 @@ async function submitSearch(rawQuery) {
       };
       const meta = document.createElement("div");
       meta.className = "analysis-meta";
-      const parts = [`Subject: ${data.analysis.subject}`];
-      if (data.analysis.subtopic) {
-        parts.push(`Topic: ${data.analysis.subtopic}`);
-      }
-      parts.push(`Level: ${data.analysis.learningLevel}`);
-      parts.push(`Query: "${data.analysis.optimizedQuery}"`);
-      meta.textContent = parts.join(" · ");
+
+      const subjectCell = document.createElement("div");
+      subjectCell.className = "analysis-cell";
+      const subjectLabel = document.createElement("span");
+      subjectLabel.className = "analysis-label";
+      subjectLabel.textContent = "Subject";
+      const subjectVal = document.createElement("span");
+      subjectVal.className = "analysis-value";
+      subjectVal.textContent = data.analysis.subtopic
+        ? `${data.analysis.subject} · ${data.analysis.subtopic}`
+        : data.analysis.subject || "Computer Science";
+      subjectCell.append(subjectLabel, subjectVal);
+
+      const levelCell = document.createElement("div");
+      levelCell.className = "analysis-cell";
+      const levelLabel = document.createElement("span");
+      levelLabel.className = "analysis-label";
+      levelLabel.textContent = "Level";
+      const levelVal = document.createElement("span");
+      levelVal.className = "analysis-value";
+      levelVal.textContent = data.analysis.learningLevel || "All Levels";
+      levelCell.append(levelLabel, levelVal);
+
+      const queryCell = document.createElement("div");
+      queryCell.className = "analysis-cell";
+      const queryLabel = document.createElement("span");
+      queryLabel.className = "analysis-label";
+      queryLabel.textContent = "Active Query";
+      const queryVal = document.createElement("span");
+      queryVal.className = "analysis-query";
+      queryVal.textContent = `"${data.analysis.optimizedQuery}"`;
+      queryCell.append(queryLabel, queryVal);
+
+      const priorityCount = Array.isArray(data.videos)
+        ? data.videos.filter((v) => Boolean(v.isPriorityChannel || v.isPriority)).length
+        : 0;
+      const priorityPill = document.createElement("span");
+      priorityPill.className = "analysis-priority-pill";
+      priorityPill.textContent = `${priorityCount} Priority CHAITHUTECHS247`;
+
+      meta.append(subjectCell, levelCell, queryCell, priorityPill);
       extra.appendChild(meta);
     }
 
@@ -534,5 +621,29 @@ exploreVideosBtn.addEventListener("click", () => {
   submitSearch("Python programming tutorials for beginners");
 });
 
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("dark-theme");
+    const nextTheme = isDark ? "dark" : "light";
+    syncThemeUI(isDark);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch (_err) {
+      // Ignore storage errors
+    }
+  });
+}
+
+if (feedbackForm && feedbackStatus) {
+  feedbackForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nameInput = document.getElementById("contact-name");
+    const sender = nameInput && nameInput.value.trim() ? nameInput.value.trim() : "Student";
+    feedbackStatus.textContent = `Thanks, ${sender}! Your topic feedback has been recorded for RILORA DIGITAL SOLUTIONS.`;
+    feedbackForm.reset();
+  });
+}
+
+initTheme();
 renderRecentSearches();
 initChat();

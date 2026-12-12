@@ -12,9 +12,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&family=Wix+Madefor+Display:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem("ai_yt_theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (saved === "dark" || (!saved && prefersDark)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (_err) {}
+      })();
+    </script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -30,6 +43,19 @@
           <a href="#contact">Contact</a>
         </nav>
         <div class="nav-actions">
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="theme-toggle-btn pill-3d"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Toggle Light / Dark mode"
+          >
+            <span id="theme-toggle-icon" class="theme-toggle-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+            <span id="theme-toggle-label" class="theme-toggle-text">Dark Mode</span>
+          </button>
           <a
             href="https://github.com/rilora-digital-solutions/youtube-ai-chatbot"
             target="_blank"
@@ -63,14 +89,14 @@
     <main>
       <section id="home" class="hero">
         <div class="container hero-centered">
-          <p class="eyebrow">RILORA DIGITAL SOLUTIONS · Educational AI Search</p>
+          <p class="eyebrow hero-badge-3d">RILORA DIGITAL SOLUTIONS · Educational AI Search</p>
           <h1>Discover the Best YouTube Videos with AI</h1>
           <p class="subtitle">
             Ask anything. Find relevant tutorials. Learn smarter with AI-powered YouTube search prioritizing CHAITHUTECHS247.
           </p>
           <div class="hero-actions">
-            <button id="get-started-btn" type="button" class="btn-primary">Get Started &rarr;</button>
-            <button id="explore-videos-btn" type="button" class="btn-secondary">Explore Videos</button>
+            <button id="get-started-btn" type="button" class="btn-primary btn-3d-primary">Get Started &rarr;</button>
+            <button id="explore-videos-btn" type="button" class="btn-secondary btn-3d-secondary">Explore Videos</button>
           </div>
         </div>
       </section>
@@ -92,7 +118,7 @@
                 <button
                   type="button"
                   id="filter-all-btn"
-                  class="filter-btn active"
+                  class="filter-btn pill-3d-active active"
                   aria-pressed="true"
                 >
                   All Results
@@ -100,7 +126,7 @@
                 <button
                   type="button"
                   id="filter-priority-btn"
-                  class="filter-btn"
+                  class="filter-btn pill-3d"
                   aria-pressed="false"
                 >
                   CHAITHUTECHS247
@@ -108,7 +134,7 @@
                 <button
                   type="button"
                   id="filter-beginner-btn"
-                  class="filter-btn"
+                  class="filter-btn pill-3d"
                   aria-pressed="false"
                 >
                   Beginner / Crash Course
@@ -116,17 +142,17 @@
                 <button
                   type="button"
                   id="filter-indepth-btn"
-                  class="filter-btn"
+                  class="filter-btn pill-3d"
                   aria-pressed="false"
                 >
                   In-Depth / Full Lecture
                 </button>
               </div>
-              <button id="clear-chat-btn" type="button" class="btn-outline">Clear Chat</button>
+              <button id="clear-chat-btn" type="button" class="btn-outline pill-3d">Clear Chat</button>
             </div>
           </div>
 
-          <div class="chat-shell">
+          <div class="chat-shell surface-3d-panel">
             <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
 
             <div class="chat-composer">
@@ -153,12 +179,12 @@
 
               <div class="suggested-prompts" aria-label="Suggested Prompts">
                 <span class="prompts-label">Try asking:</span>
-                <button type="button" class="prompt-btn" data-prompt="Learn Python">Learn Python</button>
-                <button type="button" class="prompt-btn" data-prompt="Learn Java">Learn Java</button>
-                <button type="button" class="prompt-btn" data-prompt="DBMS tutorials">DBMS tutorials</button>
-                <button type="button" class="prompt-btn" data-prompt="Machine Learning">Machine Learning</button>
-                <button type="button" class="prompt-btn" data-prompt="Operating Systems">Operating Systems</button>
-                <button type="button" class="prompt-btn" data-prompt="Data Structures">Data Structures</button>
+                <button type="button" class="prompt-btn pill-3d" data-prompt="Learn Python">Learn Python</button>
+                <button type="button" class="prompt-btn pill-3d" data-prompt="Learn Java">Learn Java</button>
+                <button type="button" class="prompt-btn pill-3d" data-prompt="DBMS tutorials">DBMS tutorials</button>
+                <button type="button" class="prompt-btn pill-3d" data-prompt="Machine Learning">Machine Learning</button>
+                <button type="button" class="prompt-btn pill-3d" data-prompt="Operating Systems">Operating Systems</button>
+                <button type="button" class="prompt-btn pill-3d" data-prompt="Data Structures">Data Structures</button>
               </div>
 
               <div id="input-error" class="error-banner hidden" role="alert"></div>
@@ -171,7 +197,7 @@
                   placeholder="Ask anything, e.g. 'Show me DBMS normalization classes'..."
                   autocomplete="off"
                 />
-                <button id="send-btn" type="submit" class="btn-send">Send</button>
+                <button id="send-btn" type="submit" class="btn-send btn-3d-primary">Send</button>
               </form>
             </div>
           </div>
@@ -197,29 +223,29 @@
           </div>
 
           <div class="feature-grid">
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
+            <article class="feature-card card-3d">
+              <div class="feature-icon icon-block-3d" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
               </div>
               <h3>Natural-Language Understanding</h3>
               <p>Cleans conversational phrasing, expands CS acronyms, detects learning level, and parses follow-up refinements.</p>
             </article>
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
+            <article class="feature-card card-3d">
+              <div class="feature-icon icon-block-3d-emerald" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
               </div>
               <h3>CHAITHUTECHS247 Priority</h3>
               <p>Searches CHAITHUTECHS247 first for subject-matched classes before seamlessly merging broader YouTube results.</p>
             </article>
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
+            <article class="feature-card card-3d">
+              <div class="feature-icon icon-block-3d" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
               </div>
               <h3>Official YouTube Data API v3</h3>
               <p>Fetches verified embeddable tutorials, ISO durations, and view statistics via server-side API calls without scraping.</p>
             </article>
-            <article class="feature-card">
-              <div class="feature-icon" aria-hidden="true">
+            <article class="feature-card card-3d">
+              <div class="feature-icon icon-block-3d" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
               </div>
               <h3>Production-Ready Architecture</h3>
@@ -230,23 +256,85 @@
       </section>
 
       <section id="contact" class="contact-section">
-        <div class="container contact-inner">
+        <div class="container contact-grid">
           <div>
-            <h2>Connect with RILORA DIGITAL SOLUTIONS</h2>
+            <h2>Contact &amp; Links</h2>
             <p class="about-text">
-              Priority Channel:
-              <a href="https://www.youtube.com/@chaithutechs247" target="_blank" rel="noopener noreferrer">
-                CHAITHUTECHS247
-              </a>
-              · Organization:
-              <a href="https://rilora.vercel.app/" target="_blank" rel="noopener noreferrer">
-                rilora.vercel.app
-              </a>
-              · LinkedIn:
-              <a href="https://www.linkedin.com/company/rilora/" target="_blank" rel="noopener noreferrer">
-                RILORA Digital Solutions
-              </a>
+              Connect with RILORA DIGITAL SOLUTIONS, subscribe to CHAITHUTECHS247, or share feedback on tutorial rankings.
             </p>
+            <div class="contact-cards">
+              <a
+                href="https://rilora.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card-link card-3d"
+              >
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                </span>
+                <div class="contact-card-body">
+                  <h3>RILORA DIGITAL SOLUTIONS</h3>
+                  <p>Educational AI &amp; Web Engineering</p>
+                </div>
+                <span class="contact-card-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+
+              <a
+                href="https://www.youtube.com/@chaithutechs247"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card-link card-3d"
+              >
+                <span class="contact-card-icon is-emerald" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                </span>
+                <div class="contact-card-body">
+                  <h3>CHAITHUTECHS247 YouTube</h3>
+                  <p class="contact-card-handle">@chaithutechs247</p>
+                </div>
+                <span class="contact-card-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/company/rilora/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card-link card-3d"
+              >
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </span>
+                <div class="contact-card-body">
+                  <h3>LinkedIn</h3>
+                  <p>Connect with RILORA DIGITAL SOLUTIONS</p>
+                </div>
+                <span class="contact-card-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="feedback-panel surface-3d-panel">
+            <h3>Send Feedback or Topic Requests</h3>
+            <form id="feedback-form" class="feedback-form">
+              <div class="feedback-row">
+                <label class="feedback-field">
+                  <span>Full Name</span>
+                  <input id="contact-name" type="text" required placeholder="Enter your full name" />
+                </label>
+                <label class="feedback-field">
+                  <span>Email Address</span>
+                  <input id="contact-email" type="email" required placeholder="you@university.edu" />
+                </label>
+              </div>
+              <label class="feedback-field">
+                <span>Message</span>
+                <textarea id="contact-message" rows="4" required placeholder="Share a tutorial topic request or feedback..."></textarea>
+              </label>
+              <div class="feedback-actions">
+                <span id="feedback-status" class="feedback-status" role="status" aria-live="polite"></span>
+                <button type="submit" class="btn-primary btn-3d-primary">Send Message</button>
+              </div>
+            </form>
           </div>
         </div>
       </section>

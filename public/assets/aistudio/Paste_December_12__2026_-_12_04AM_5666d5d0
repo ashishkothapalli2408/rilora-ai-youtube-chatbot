@@ -1,0 +1,737 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI YouTube Search — RILORA DIGITAL SOLUTIONS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8cb8005f5b69e5ee===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt-brand': '#2563EB',
+        'emerald-accent': '#059669',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#1E40AF',
+        'light-secondary': '#047857',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ECFDF5',
+        'light-on-secondary-container': '#065F46',
+        'light-tertiary': '#4338CA',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#EEF2FF',
+        'light-on-tertiary-container': '#3730A3',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAFAFA',
+        'light-surface-dim': '#F4F4F5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F4F4F5',
+        'light-surface-container-high': '#E4E4E7',
+        'light-surface-container-highest': '#D4D4D8',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#F4F4F5',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAFAFA',
+        'light-inverse-primary': '#93C5FD',
+        'light-shadow': '#09090B',
+        'light-scrim': '#09090B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'card-lift': '240ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'card-lift': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Tactile 3D Surface & Extruded Depth Utilities */
+    .surface-3d-panel {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 0 #E4E4E7, 0 16px 36px -12px rgba(9,9,11,0.08);
+    }
+    .card-3d {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 3px 0 #E4E4E7, 0 10px 24px -8px rgba(9,9,11,0.08);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .card-3d:hover {
+      transform: perspective(1000px) translateY(-5px) rotateX(1.5deg) rotateY(-1deg);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 6px 0 #D4D4D8, 0 20px 32px -10px rgba(37,99,235,0.14);
+    }
+    .icon-block-3d {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 0 #DBEAFE, 0 6px 12px -4px rgba(37,99,235,0.18);
+    }
+    .icon-block-3d-emerald {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 0 #A7F3D0, 0 6px 12px -4px rgba(5,150,105,0.18);
+    }
+    .btn-3d-primary {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 0 #1D4ED8, 0 8px 18px -4px rgba(37,99,235,0.32);
+    }
+    .btn-3d-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 0 #1D4ED8, 0 12px 24px -4px rgba(37,99,235,0.38);
+    }
+    .btn-3d-primary:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 2px 0 #1D4ED8, 0 4px 8px -2px rgba(37,99,235,0.25);
+    }
+    .btn-3d-secondary {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 3px 0 #E4E4E7, 0 6px 14px -4px rgba(9,9,11,0.08);
+    }
+    .btn-3d-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 5px 0 #D4D4D8, 0 10px 20px -4px rgba(9,9,11,0.12);
+    }
+    .btn-3d-secondary:active {
+      transform: translateY(1px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 0 #E4E4E7, 0 3px 6px -2px rgba(9,9,11,0.06);
+    }
+    .pill-3d {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 0 #E4E4E7, 0 4px 10px -3px rgba(9,9,11,0.06);
+    }
+    .pill-3d:hover {
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 3px 0 #D4D4D8, 0 6px 14px -3px rgba(9,9,11,0.1);
+    }
+    .pill-3d-active {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 3px 0 #1D4ED8, 0 6px 14px -3px rgba(37,99,235,0.28);
+    }
+    .hero-badge-3d {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 0 #D1FAE5, 0 6px 14px -4px rgba(5,150,105,0.14);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-3d, .btn-3d-primary, .btn-3d-secondary, .pill-3d {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Top Navigation -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="flex items-center gap-gutter-sm group min-w-0">
+          <div class="w-9 h-9 shrink-0 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center btn-3d-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_display</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight truncate" data-design-text-token="title-md">AI YouTube Search</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant leading-tight truncate" data-design-text-token="mono-sm">RILORA DIGITAL SOLUTIONS</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg shrink-0">
+          <a href="#workspace" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-press" data-design-text-token="label-lg">Search Workspace</a>
+          <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-press" data-design-text-token="label-lg">About</a>
+          <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-press" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="#workspace" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-3d-primary inline-flex items-center justify-center gap-1.5 rounded bg-light-primary text-light-on-primary px-3.5 py-2 font-label text-label-md transition-transform duration-press ease-press">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+            <span data-design-text-token="label-md">Open Search</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Compact Hero Banner -->
+      <section class="border-b border-light-outline-variant bg-light-surface-container-low py-gutter-xl md:py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+            <div class="hero-badge-3d inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-light-secondary-container text-light-on-secondary-container px-3.5 py-1.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Prioritizing CHAITHUTECHS247 (@chaithutechs247) Tutorials</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Discover the Best YouTube Videos with AI</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">Ask natural-language study questions to surface structured programming, computer science, and engineering tutorials—ranking trusted CHAITHUTECHS247 lessons at the top.</p>
+
+            <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+              <a href="#workspace" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-3d-primary inline-flex items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg transition-transform duration-press ease-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Get Started</span>
+              </a>
+
+              <a href="#results-grid" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="btn-3d-secondary inline-flex items-center justify-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-6 py-2.5 font-label text-label-lg transition-transform duration-press ease-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_library</span>
+                <span data-design-text-token="label-lg">Explore Videos</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. AI Video Search Assistant Workspace -->
+      <section id="workspace" class="py-gutter-xl md:py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+
+          <!-- Workspace Header & Filter Bar -->
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">AI Video Search Assistant</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Filter by channel priority or lecture format, or ask a new topic below.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="toolbar" aria-label="Search Result Filters">
+              <button type="button" data-filter="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-pill pill-3d-active inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-md transition-transform duration-press ease-press">
+                <span data-design-text-token="label-md">All Results</span>
+              </button>
+
+              <button type="button" data-filter="priority" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-pill pill-3d inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-1.5 font-label text-label-md transition-transform duration-press ease-press">
+                <span class="material-symbols-outlined text-[14px] text-light-secondary" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-md">CHAITHUTECHS247</span>
+              </button>
+
+              <button type="button" data-filter="beginner" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-pill pill-3d inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-1.5 font-label text-label-md transition-transform duration-press ease-press">
+                <span data-design-text-token="label-md">Beginner / Crash Course</span>
+              </button>
+
+              <button type="button" data-filter="indepth" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-pill pill-3d inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-1.5 font-label text-label-md transition-transform duration-press ease-press">
+                <span data-design-text-token="label-md">In-Depth / Full Lecture</span>
+              </button>
+
+              <button type="button" id="clear-chat-btn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="pill-3d inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant hover:text-light-error px-3.5 py-1.5 font-label text-label-md transition-transform duration-press ease-press">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-md">Clear Chat</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Conversational Assistant Panel -->
+          <div class="surface-3d-panel rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-lg">
+
+            <!-- Welcome Message -->
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-10 h-10 shrink-0 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center border border-light-outline-variant icon-block-3d">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Study Assistant</span>
+                  <span class="rounded-full bg-light-primary-container text-light-on-primary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">AI Ranked</span>
+                </div>
+                <p id="assistant-welcome-msg" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Welcome! Ask for any computer science or programming topic. I automatically prioritize verified tutorials from <strong class="font-semibold text-light-on-surface">CHAITHUTECHS247</strong> (<span class="font-mono text-mono-sm text-light-secondary">@chaithutechs247</span>) at the top of your results.
+                </p>
+              </div>
+            </div>
+
+            <!-- Search Summary Banner -->
+            <div id="search-summary-banner" class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-center">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-outline" data-design-text-token="label-sm">SUBJECT</span>
+                <span id="summary-subject" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Python Programming</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-outline" data-design-text-token="label-sm">LEVEL</span>
+                <span id="summary-level" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Beginner / Crash Course</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-light-outline" data-design-text-token="label-sm">ACTIVE QUERY</span>
+                <span id="summary-query" class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">&#34;Find Python programming tutorials for beginners&#34;</span>
+              </div>
+              <div class="flex sm:justify-end">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant px-3 py-1.5 font-label text-label-md tabular-nums" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+                  <span id="summary-priority-count">2 Priority CHAITHUTECHS247</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Multi-Column Video Results Grid -->
+            <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+              <!-- Video Card 1: Priority CHAITHUTECHS247 -->
+              <article data-category="priority beginner" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="video-card card-3d h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-md transition-transform duration-card-lift ease-card-lift">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="relative aspect-video w-full overflow-hidden rounded-md bg-light-surface-container border border-light-outline-variant">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrACYVqi9Fe8LDU_MmJIPgcAI6N16UkX9q7ndu14tloAWOwpFnZjP88AsOe_1_bdiamE7-FKtc6nUOwVlpZRNVyRbs9PFOJ5wF19j3beizkA6325RzXopG1arNRS0GdQt3Y6PxQnNBU_PTRukBzpN-Mz2nVWDRfCPurF7_XtL5ESTe_WhtBEH4TO3L3LucwvytFrh7fMdPXLFfo6ljitmHttvZ_28yMrFJalt7VfrKoRUJYpJFfYn7Ior-tw3Gc" alt="Python Full Course for Beginners thumbnail" class="w-full h-full object-cover" data-stitch-original-src="edb4c085ff78ed42===../../images/thumb_python_basics.jpg">
+                    <span class="absolute bottom-2 right-2 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface px-2 py-0.5 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">48:24</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                      <span>CHAITHUTECHS247 · Priority</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">@chaithutechs247</span>
+                  </div>
+                  <header>
+                    <h3 class="font-headline text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Python Full Course for Beginners — Variables, Loops &amp; Functions</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums" data-design-text-token="body-sm">CHAITHUTECHS247 · 148K views · 2 months ago</p>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Step-by-step introduction to Python syntax, control flow, and clean problem-solving with live coding examples.</p>
+                </div>
+                <footer>
+                  <a href="https://www.youtube.com/@chaithutechs247" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="btn-3d-primary inline-flex w-full items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-lg transition-transform duration-press ease-press">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+                    <span data-design-text-token="label-lg">Watch on YouTube</span>
+                  </a>
+                </footer>
+              </article>
+
+              <!-- Video Card 2: Priority CHAITHUTECHS247 -->
+              <article data-category="priority indepth" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="video-card card-3d h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-md transition-transform duration-card-lift ease-card-lift">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="relative aspect-video w-full overflow-hidden rounded-md bg-light-surface-container border border-light-outline-variant">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWqsR72HKjJUBOMQ-g4Owm0Ww5UuY0gkmf_NVYsC5Vb8OHs5_93yEWklFXzqDqRflmbNMYT5Q8w0raSZmaYwumgYXr7LetkpzEHcgVeCuuodT7U-Y7TeYpvHn1ngbm_9YdWCqSxXTCo0DpkqZIhCPDRdfiLWaOF6TatjcWR0x3uRpx1TZF_mi9bPytHcwYcYkpw-idRVco34exy2Gh88EtE2KOP2RP7ULbPjexnMq9Fm4snj-EMX4Bsa4" alt="Object-Oriented Programming in Python Full Lecture thumbnail" class="w-full h-full object-cover" data-stitch-original-src="6e7e86f501f137de===../../images/thumb_python_oop.jpg">
+                    <span class="absolute bottom-2 right-2 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface px-2 py-0.5 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1:34:10</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-light-secondary-container text-light-on-secondary-container px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                      <span>CHAITHUTECHS247 · Priority</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">@chaithutechs247</span>
+                  </div>
+                  <header>
+                    <h3 class="font-headline text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Object-Oriented Programming in Python — Classes, Inheritance &amp; Projects</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums" data-design-text-token="body-sm">CHAITHUTECHS247 · 92K views · 3 weeks ago</p>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Deep dive into OOP architecture, encapsulation, and building modular Python applications from scratch.</p>
+                </div>
+                <footer>
+                  <a href="https://www.youtube.com/@chaithutechs247" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="btn-3d-primary inline-flex w-full items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-lg transition-transform duration-press ease-press">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+                    <span data-design-text-token="label-lg">Watch on YouTube</span>
+                  </a>
+                </footer>
+              </article>
+
+              <!-- Video Card 3: Relevant Tutorial -->
+              <article data-category="beginner" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="video-card card-3d h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-md transition-transform duration-card-lift ease-card-lift">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="relative aspect-video w-full overflow-hidden rounded-md bg-light-surface-container border border-light-outline-variant">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYT0vcfU7icB5oT8Fv0ne42d58_OM0gGNH2jezXQ6tlWNX6C_CPelvrWK32ARGdTS0BzPo8MqoUhOJepqzJp4ndtah9eR0J1ZXKq8ow5kHRnNVF5d30toawgaF2wAbde5CPWkQ_t4TwU2gh2dHEF5dfqdxAi8uKgPtOlB790lgM-EvnpKMZb9MiupziguBMKmF7YhNztsw0dkdGB1U60CbDc4ElX1PaTxquf3MRiRFe_uRFZrMJlOV" alt="Python Lists, Dictionaries, and Data Structures Crash Course thumbnail" class="w-full h-full object-cover" data-stitch-original-src="dc7424a6948bb136===../../images/thumb_dsa_trees.jpg">
+                    <span class="absolute bottom-2 right-2 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface px-2 py-0.5 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">36:45</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-light-primary-container text-light-on-primary-container px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">school</span>
+                      <span>Relevant Tutorial</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Crash Course</span>
+                  </div>
+                  <header>
+                    <h3 class="font-headline text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Python Lists, Dictionaries &amp; Core Data Structures Explained</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums" data-design-text-token="body-sm">CodeCraft Academy · 214K views · 5 months ago</p>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Visual walkthrough of Python collections, list comprehensions, and time-complexity basics for beginners.</p>
+                </div>
+                <footer>
+                  <a href="https://www.youtube.com/results?search_query=python+data+structures+beginners" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="btn-3d-secondary inline-flex w-full items-center justify-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-2 font-label text-label-lg transition-transform duration-press ease-press">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">play_circle</span>
+                    <span data-design-text-token="label-lg">Watch on YouTube</span>
+                  </a>
+                </footer>
+              </article>
+
+              <!-- Video Card 4: Relevant Tutorial -->
+              <article data-category="indepth" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="video-card card-3d h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-md transition-transform duration-card-lift ease-card-lift">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="relative aspect-video w-full overflow-hidden rounded-md bg-light-surface-container border border-light-outline-variant">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaSDi4jRsgpcfnuVDFUlblMNKOvWFg131mLrz17BiuHR9jUL0qX_QAGKLHV9I-qPvkkDNkl6xDiWa07ftq2lTQpy6VpiTw4nq2_QMDGAaY2gIDfxClYmMaFUS1ofwVjLEDsNadhimwAZ9gc_-y7Gn7WKT1IL6o9p27UTZozJOydfP-QQfU6sQgLppx9Faijzqq2IcMNCW_AE6ti2BwaHbUoswb0X04VElCVH7G-pBaI69l9rqa5RgZ" alt="Python for Machine Learning &amp; Data Science Full Lecture thumbnail" class="w-full h-full object-cover" data-stitch-original-src="b6516fbf53f87b66===../../images/thumb_ml_intro.jpg">
+                    <span class="absolute bottom-2 right-2 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface px-2 py-0.5 font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2:12:05</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-light-primary-container text-light-on-primary-container px-2.5 py-1 font-label text-label-md" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">school</span>
+                      <span>Relevant Tutorial</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Full Lecture</span>
+                  </div>
+                  <header>
+                    <h3 class="font-headline text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Python for Data Science &amp; Machine Learning Foundations</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant mt-1 tabular-nums" data-design-text-token="body-sm">OpenLecture CS · 385K views · 7 months ago</p>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Complete university-style lecture covering NumPy arrays, pandas DataFrames, and introductory ML workflows.</p>
+                </div>
+                <footer>
+                  <a href="https://www.youtube.com/results?search_query=python+machine+learning+full+lecture" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="btn-3d-secondary inline-flex w-full items-center justify-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-4 py-2 font-label text-label-lg transition-transform duration-press ease-press">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">play_circle</span>
+                    <span data-design-text-token="label-lg">Watch on YouTube</span>
+                  </a>
+                </footer>
+              </article>
+
+            </div>
+
+            <!-- Recent Searches & Try Asking Quick-Topic Pills -->
+            <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant mr-1" data-design-text-token="label-md">Recent Searches:</span>
+                <button type="button" class="quick-query-pill pill-3d rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 font-label text-label-md text-light-on-surface transition-transform duration-press ease-press" data-query="Python programming tutorials for beginners" data-subject="Python Programming" data-level="Beginner">Python for Beginners</button>
+                <button type="button" class="quick-query-pill pill-3d rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 font-label text-label-md text-light-on-surface transition-transform duration-press ease-press" data-query="DBMS normalization and SQL joins" data-subject="Database Management" data-level="In-Depth">DBMS Normalization</button>
+                <button type="button" class="quick-query-pill pill-3d rounded-full border border-light-outline-variant bg-light-surface-container-low px-3 py-1 font-label text-label-md text-light-on-surface transition-transform duration-press ease-press" data-query="Java OOP crash course" data-subject="Java Programming" data-level="Crash Course">Java OOP Crash Course</button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant mr-1" data-design-text-token="label-md">Try asking:</span>
+                <button type="button" class="quick-query-pill pill-3d rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-1.5 font-label text-label-md text-light-primary transition-transform duration-press ease-press" data-query="Find Python programming tutorials for beginners" data-subject="Python Programming" data-level="Beginner">Learn Python</button>
+                <button type="button" class="quick-query-pill pill-3d rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-1.5 font-label text-label-md text-light-primary transition-transform duration-press ease-press" data-query="Learn Java from scratch with projects" data-subject="Java Programming" data-level="Beginner">Learn Java</button>
+                <button type="button" class="quick-query-pill pill-3d rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-1.5 font-label text-label-md text-light-primary transition-transform duration-press ease-press" data-query="DBMS tutorials and SQL fundamentals" data-subject="DBMS &amp; SQL" data-level="Full Lecture">DBMS tutorials</button>
+                <button type="button" class="quick-query-pill pill-3d rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-1.5 font-label text-label-md text-light-primary transition-transform duration-press ease-press" data-query="Machine Learning algorithms explained" data-subject="Machine Learning" data-level="In-Depth">Machine Learning</button>
+                <button type="button" class="quick-query-pill pill-3d rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-1.5 font-label text-label-md text-light-primary transition-transform duration-press ease-press" data-query="Operating Systems process scheduling and deadlocks" data-subject="Operating Systems" data-level="Full Lecture">Operating Systems</button>
+                <button type="button" class="quick-query-pill pill-3d rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-1.5 font-label text-label-md text-light-primary transition-transform duration-press ease-press" data-query="Data Structures trees graphs and recursion" data-subject="Data Structures" data-level="Crash Course">Data Structures</button>
+              </div>
+            </div>
+
+            <!-- Bottom Prompt Composer -->
+            <form id="prompt-composer-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm pt-gutter-xs">
+              <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex-1 flex items-center gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low px-4 py-2.5 focus-within:border-light-primary focus-within:bg-light-surface-container-lowest focus-within:ring-2 focus-within:ring-light-primary/20">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">auto_awesome</span>
+                <input id="prompt-input" type="search" aria-label="Ask AI YouTube Search" placeholder="Ask anything, e.g. &#39;Find Python programming tutorials for beginners&#39;..." class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:ring-0 focus:outline-none">
+              </label>
+
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-3d-primary inline-flex items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg transition-transform duration-press ease-press shrink-0">
+                <span data-design-text-token="label-lg">Send</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              </button>
+            </form>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. About This Project -->
+      <section id="about" class="border-t border-light-outline-variant bg-light-surface-container-low py-gutter-xl md:py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">About This Project</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-2 text-pretty" data-design-text-token="body-md">
+              Built by RILORA DIGITAL SOLUTIONS to help students cut through noisy search results and reach structured, verified engineering tutorials faster.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Feature 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-3d h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-card-lift ease-card-lift">
+              <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary border border-light-outline-variant flex items-center justify-center icon-block-3d">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">psychology</span>
+              </div>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Natural-Language Understanding</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Converts conversational student questions into structured subject, skill-level, and duration filters.</p>
+            </article>
+
+            <!-- Feature 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-3d h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-card-lift ease-card-lift">
+              <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-secondary border border-light-outline-variant flex items-center justify-center icon-block-3d-emerald">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified</span>
+              </div>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">CHAITHUTECHS247 Priority</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Automatically surfaces and badges @chaithutechs247 tutorials at the top of relevant academic searches.</p>
+            </article>
+
+            <!-- Feature 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-3d h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-card-lift ease-card-lift">
+              <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary border border-light-outline-variant flex items-center justify-center icon-block-3d">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">api</span>
+              </div>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Official YouTube Data API v3</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Fetches live video metadata, durations, view counts, and direct YouTube links using official endpoints.</p>
+            </article>
+
+            <!-- Feature 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="card-3d h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-card-lift ease-card-lift">
+              <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary border border-light-outline-variant flex items-center justify-center icon-block-3d">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">layers</span>
+              </div>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Production-Ready Architecture</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Designed with clean modular endpoints, responsive layouts, and accessible high-contrast UI components.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & Links Section -->
+      <section id="contact" class="border-t border-light-outline-variant py-gutter-xl md:py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left: Organization, Channel & LinkedIn Cards -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Contact &amp; Links</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-2 text-pretty" data-design-text-token="body-md">
+                Connect with RILORA DIGITAL SOLUTIONS, subscribe to CHAITHUTECHS247, or share feedback on tutorial rankings.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <a href="#top" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="card-3d rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center gap-gutter-md transition-transform duration-card-lift ease-card-lift">
+                <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">apartment</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">RILORA DIGITAL SOLUTIONS</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Educational AI &amp; Web Engineering</p>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">arrow_outward</span>
+              </a>
+
+              <a href="https://www.youtube.com/@chaithutechs247" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="card-3d rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center gap-gutter-md transition-transform duration-card-lift ease-card-lift">
+                <div class="w-11 h-11 rounded-md bg-light-secondary-container text-light-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">video_library</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">CHAITHUTECHS247 YouTube</h3>
+                  <p class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">@chaithutechs247</p>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">arrow_outward</span>
+              </a>
+
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="card-3d rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center gap-gutter-md transition-transform duration-card-lift ease-card-lift">
+                <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">work</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">LinkedIn</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Connect with RILORA DIGITAL SOLUTIONS</p>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">arrow_outward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Clean Feedback Form -->
+          <div class="lg:col-span-7 surface-3d-panel rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+            <h3 class="font-headline text-headline-sm text-light-on-surface mb-gutter-md" data-design-text-token="headline-sm">Send Feedback or Topic Requests</h3>
+
+            <form id="feedback-form" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</span>
+                  <input id="contact-name" type="text" required placeholder="Enter your full name" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email Address</span>
+                  <input id="contact-email" type="email" required placeholder="you@university.edu" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Message</span>
+                <textarea id="contact-message" rows="4" required placeholder="Share a tutorial topic request or feedback..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span id="feedback-status" class="font-body text-body-sm text-light-secondary" role="status" aria-live="polite"></span>
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-3d-primary inline-flex items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg transition-transform duration-press ease-press">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                  <span data-design-text-token="label-lg">Send Message</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Structured Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest py-gutter-lg">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">AI YouTube Search</span>
+          <span class="text-light-outline">·</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">RILORA DIGITAL SOLUTIONS</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#workspace" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">Workspace</a>
+          <a href="#about" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">About</a>
+          <a href="#contact" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">Contact</a>
+        </div>
+
+        <p class="font-body text-body-sm text-light-outline tabular-nums" data-design-text-token="body-sm">© 2026 RILORA DIGITAL SOLUTIONS</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const videoCards = document.querySelectorAll('.video-card');
+      const clearChatBtn = document.getElementById('clear-chat-btn');
+      const quickQueryPills = document.querySelectorAll('.quick-query-pill');
+      const promptForm = document.getElementById('prompt-composer-form');
+      const promptInput = document.getElementById('prompt-input');
+      const summarySubject = document.getElementById('summary-subject');
+      const summaryLevel = document.getElementById('summary-level');
+      const summaryQuery = document.getElementById('summary-query');
+      const summaryCount = document.getElementById('summary-priority-count');
+      const welcomeMsg = document.getElementById('assistant-welcome-msg');
+      const feedbackForm = document.getElementById('feedback-form');
+      const feedbackStatus = document.getElementById('feedback-status');
+
+      function setActiveFilter(filterValue) {
+        filterPills.forEach((pill) => {
+          const isMatch = pill.dataset.filter === filterValue;
+          pill.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            pill.classList.remove('pill-3d', 'border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+            pill.classList.add('pill-3d-active', 'bg-light-primary', 'text-light-on-primary');
+          } else {
+            pill.classList.remove('pill-3d-active', 'bg-light-primary', 'text-light-on-primary');
+            pill.classList.add('pill-3d', 'border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+          }
+        });
+
+        let priorityVisible = 0;
+        videoCards.forEach((card) => {
+          const cats = (card.dataset.category || '').split(' ');
+          const show = filterValue === 'all' || cats.includes(filterValue);
+          card.hidden = !show;
+          if (show && cats.includes('priority')) {
+            priorityVisible += 1;
+          }
+        });
+
+        summaryCount.textContent = priorityVisible + ' Priority CHAITHUTECHS247';
+      }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          setActiveFilter(pill.dataset.filter || 'all');
+        });
+      });
+
+      quickQueryPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const q = pill.dataset.query || pill.textContent.trim();
+          const subj = pill.dataset.subject || pill.textContent.trim();
+          const lvl = pill.dataset.level || 'All Levels';
+          promptInput.value = q;
+          summarySubject.textContent = subj;
+          summaryLevel.textContent = lvl;
+          summaryQuery.textContent = '"' + q + '"';
+          setActiveFilter('all');
+        });
+      });
+
+      if (promptForm) {
+        promptForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = promptInput.value.trim();
+          if (!val) return;
+          summaryQuery.textContent = '"' + val + '"';
+          summarySubject.textContent = val.length > 28 ? val.slice(0, 28) + '...' : val;
+          summaryLevel.textContent = val.toLowerCase().includes('beginner') ? 'Beginner / Crash Course' : 'AI Curated';
+          welcomeMsg.textContent = 'Showing top AI-ranked tutorials for "' + val + '" with CHAITHUTECHS247 prioritized first.';
+          setActiveFilter('all');
+        });
+      }
+
+      if (clearChatBtn) {
+        clearChatBtn.addEventListener('click', () => {
+          promptInput.value = '';
+          summarySubject.textContent = 'Python Programming';
+          summaryLevel.textContent = 'Beginner / Crash Course';
+          summaryQuery.textContent = '"Find Python programming tutorials for beginners"';
+          welcomeMsg.innerHTML = 'Welcome! Ask for any computer science or programming topic. I automatically prioritize verified tutorials from <strong class="font-semibold text-light-on-surface">CHAITHUTECHS247</strong> (<span class="font-mono text-mono-sm text-light-secondary">@chaithutechs247</span>) at the top of your results.';
+          setActiveFilter('all');
+        });
+      }
+
+      if (feedbackForm) {
+        feedbackForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('contact-name');
+          const sender = nameInput ? nameInput.value.trim() : 'Student';
+          feedbackStatus.textContent = 'Thanks, ' + sender + '! Your message has been received by RILORA DIGITAL SOLUTIONS.';
+          feedbackForm.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -39,7 +39,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#09090B] flex flex-col">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#09090B] dark:bg-[#090D16] dark:text-[#F8FAFC] flex flex-col transition-colors duration-200">
       <Navbar />
       <main className="flex-1">
         <HeroSection

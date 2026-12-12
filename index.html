@@ -29,8 +29,21 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('ai_yt_theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (_err) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#FAFAFA] text-[#09090B] antialiased selection:bg-[#2563EB]/15 selection:text-[#09090B]">
+  <body class="bg-[#FAFAFA] text-[#09090B] dark:bg-[#090D16] dark:text-[#F8FAFC] antialiased selection:bg-[#2563EB]/15 selection:text-[#09090B] dark:selection:text-[#F8FAFC]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
