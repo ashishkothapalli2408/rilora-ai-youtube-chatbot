@@ -3,7 +3,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#E4E4E7] bg-[#09090B] py-8 text-[#FAFAFA] dark:border-[#273449] dark:bg-[#020617]">
-      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="font-display text-sm font-bold tracking-tight text-white">
@@ -25,9 +25,17 @@ export function Footer() {
               Contact
             </a>
             <a
-              href="https://github.com/rilora-digital-solutions/youtube-ai-chatbot"
+              href="https://github.com/ashishkothapalli2408/rilora-ai-youtube-chatbot"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => {
+                e.preventDefault();
+                window.open(
+                  'https://github.com/ashishkothapalli2408/rilora-ai-youtube-chatbot',
+                  '_blank',
+                  'noopener,noreferrer'
+                );
+              }}
               className="hover:text-white transition-colors whitespace-nowrap"
             >
               GitHub

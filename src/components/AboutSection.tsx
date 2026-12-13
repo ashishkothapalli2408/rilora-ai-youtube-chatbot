@@ -29,8 +29,8 @@ export function AboutSection() {
   ];
 
   return (
-    <section id="about" className="scroll-mt-16 border-t border-[#E4E4E7] bg-white py-14 sm:py-16 dark:border-[#273449] dark:bg-[#0F172A]">
-      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+    <section id="about" className="scroll-mt-16 border-t border-[#E4E4E7] bg-white py-12 sm:py-14 dark:border-[#273449] dark:bg-[#0F172A]">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wide text-[#2563EB] dark:text-[#93C5FD]">
@@ -50,7 +50,7 @@ export function AboutSection() {
               href="https://www.youtube.com/@chaithutechs247"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#2563EB] dark:text-[#93C5FD] hover:underline underline-offset-4"
+              className="font-semibold text-[#2563EB] dark:text-[#93C5FD] hover:underline underline-offset-4 rounded-sm"
             >
               CHAITHUTECHS247 (@chaithutechs247)
             </a>
@@ -63,9 +63,9 @@ export function AboutSection() {
             return (
               <div
                 key={feature.title}
-                className="card-3d flex flex-col rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] p-5 dark:border-[#334155] dark:bg-[#111827]"
+                className="card-3d flex flex-col rounded-2xl border border-[#D4D4D8] bg-[#FAFAFA] p-5 hover:border-[#A1A1AA] dark:border-[#334155] dark:bg-[#111827] dark:hover:border-[#475569]"
               >
-                <div className="icon-block-3d mb-3.5 flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4D4D8] bg-white text-[#2563EB] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#93C5FD]">
+                <div className="icon-block-3d mb-3.5 flex h-9 w-9 items-center justify-center rounded-xl border border-[#D4D4D8] bg-white text-[#2563EB] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#93C5FD]">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-sm font-semibold text-[#09090B] dark:text-[#F8FAFC]">

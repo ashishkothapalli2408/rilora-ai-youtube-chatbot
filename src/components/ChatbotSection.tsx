@@ -273,11 +273,13 @@ export function ChatbotSection({
     .reverse()
     .find((m) => m.role === 'assistant' && Array.isArray(m.videos) && m.videos.length > 0);
 
+  const hasConversation = messages.length > 1 || isLoading;
+
   return (
-    <section id="chatbot" className="scroll-mt-16 pt-2 pb-14 sm:pb-16">
-      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+    <section id="chatbot" className="scroll-mt-16 pt-2 pb-12 sm:pb-14">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         {/* Workspace Toolbar Header */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-display text-lg font-bold tracking-tight text-[#09090B] dark:text-[#F8FAFC] sm:text-xl">
               AI Video Search Assistant
@@ -366,7 +368,9 @@ export function ChatbotSection({
             role="log"
             aria-live="polite"
             aria-label="Chat conversation and video results"
-            className="relative max-h-[600px] min-h-[260px] space-y-6 overflow-y-auto p-4 sm:p-6"
+            className={`relative space-y-5 overflow-y-auto p-4 sm:p-6 ${
+              hasConversation ? 'max-h-[620px] min-h-[240px]' : 'min-h-[84px]'
+            }`}
           >
             {messages.map((msg, idx) => {
               const isLatestTurn = idx === messages.length - 1;
@@ -375,9 +379,9 @@ export function ChatbotSection({
                   <div
                     key={msg.id}
                     ref={isLatestTurn ? latestTurnRef : undefined}
-                    className="flex items-start justify-end gap-3"
+                    className="flex items-start justify-end gap-2.5 sm:gap-3"
                   >
-                    <div className="max-w-xl rounded-2xl rounded-tr-sm bg-[#2563EB] px-4 py-2.5 text-sm leading-relaxed text-white shadow-xs">
+                    <div className="max-w-xl rounded-2xl rounded-tr-sm bg-[#2563EB] px-4 py-2.5 text-sm leading-relaxed text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_3px_0_#1d4ed8]">
                       {msg.content}
                     </div>
                     <div
@@ -398,100 +402,102 @@ export function ChatbotSection({
                 <div
                   key={msg.id}
                   ref={isLatestTurn ? latestTurnRef : undefined}
-                  className="flex items-start gap-3"
+                  className="space-y-4"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#FAFAFA] text-[#2563EB] dark:border-[#273449] dark:bg-[#1E293B] dark:text-[#93C5FD]"
-                  >
-                    <Bot className="h-4 w-4" />
-                  </div>
-
-                  <div className="min-w-0 flex-1 space-y-4">
-                    {/* Assistant Bubble */}
+                  <div className="flex items-start gap-2.5 sm:gap-3">
                     <div
-                      className={`rounded-2xl rounded-tl-sm border px-4 py-3.5 text-sm leading-relaxed ${
-                        msg.error
-                          ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-200'
-                          : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#09090B] dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#F8FAFC]'
-                      }`}
+                      aria-hidden="true"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#FAFAFA] text-[#2563EB] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#93C5FD]"
                     >
-                      {msg.error ? (
-                        <div className="flex items-start gap-2.5">
-                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626] dark:text-red-400" aria-hidden="true" />
-                          <p>{msg.content}</p>
-                        </div>
-                      ) : (
-                        <p>{msg.content}</p>
-                      )}
-
-                      {/* Unboxed Query Analysis Summary */}
-                      {msg.analysis && !msg.error && (
-                        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#E4E4E7] pt-2.5 text-xs text-[#71717A] dark:border-[#273449] dark:text-[#94A3B8]">
-                          <span>
-                            Subject: <strong className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">{msg.analysis.subject}</strong>
-                          </span>
-                          {msg.analysis.subtopic && (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <span>
-                                Topic: <strong className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">{msg.analysis.subtopic}</strong>
-                              </span>
-                            </>
-                          )}
-                          <span aria-hidden="true">·</span>
-                          <span>
-                            Level: <strong className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">{msg.analysis.learningLevel}</strong>
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-mono text-[#2563EB] dark:text-[#93C5FD]">
-                            Query: &ldquo;{msg.analysis.optimizedQuery}&rdquo;
-                          </span>
-                        </div>
-                      )}
-
-                      {/* Optional Preview Catalog Notice */}
-                      {msg.notice && (
-                        <p className="mt-2.5 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E] dark:border-amber-500/35 dark:bg-amber-950/40 dark:text-amber-200">
-                          {msg.notice}
-                        </p>
-                      )}
+                      <Bot className="h-4 w-4" />
                     </div>
 
-                    {/* Video Results Grid: 3-col desktop, 2-col tablet, 1-col mobile */}
-                    {msg.videos && (
-                      <>
-                        {filteredVideos.length > 0 ? (
-                          <div
-                            ref={isLatestTurn ? latestVideoGridRef : undefined}
-                            data-testid="video-results-grid"
-                            className="grid grid-cols-1 gap-5 px-0.5 pt-1 pb-2 md:grid-cols-2 lg:grid-cols-3"
-                          >
-                            {filteredVideos.map((video) => (
-                              <VideoCard key={`${msg.id}-${video.videoId}`} video={video} />
-                            ))}
+                    <div className="min-w-0 flex-1">
+                      {/* Assistant Bubble */}
+                      <div
+                        className={`rounded-2xl rounded-tl-sm border px-4 py-3 text-sm leading-relaxed ${
+                          msg.error
+                            ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-200'
+                            : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#09090B] dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#F8FAFC]'
+                        }`}
+                      >
+                        {msg.error ? (
+                          <div className="flex items-start gap-2.5">
+                            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626] dark:text-red-400" aria-hidden="true" />
+                            <p>{msg.content}</p>
                           </div>
                         ) : (
-                          <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 text-sm text-[#52525B] dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#CBD5E1]">
-                            <p className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">
-                              {filterMode === 'priority'
-                                ? 'No CHAITHUTECHS247 matches for this specific query.'
-                                : filterMode === 'beginner'
-                                  ? 'No Beginner / Crash Course matches in this result set.'
-                                  : filterMode === 'indepth'
-                                    ? 'No In-Depth / Full Lecture matches in this result set.'
-                                    : 'No relevant videos found for that query.'}
-                            </p>
-                            <p className="mt-1 text-[#71717A] dark:text-[#94A3B8]">
-                              {filterMode !== 'all'
-                                ? 'Switch back to "All Results" to inspect all returned tutorials.'
-                                : 'Try a clearer subject keyword like "Python beginners", "DBMS normalization", or "Operating Systems".'}
-                            </p>
+                          <p>{msg.content}</p>
+                        )}
+
+                        {/* Unboxed Query Analysis Summary */}
+                        {msg.analysis && !msg.error && (
+                          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#E4E4E7] pt-2.5 text-xs text-[#71717A] dark:border-[#273449] dark:text-[#94A3B8]">
+                            <span>
+                              Subject: <strong className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">{msg.analysis.subject}</strong>
+                            </span>
+                            {msg.analysis.subtopic && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span>
+                                  Topic: <strong className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">{msg.analysis.subtopic}</strong>
+                                </span>
+                              </>
+                            )}
+                            <span aria-hidden="true">·</span>
+                            <span>
+                              Level: <strong className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">{msg.analysis.learningLevel}</strong>
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-mono text-[#2563EB] dark:text-[#93C5FD]">
+                              Query: &ldquo;{msg.analysis.optimizedQuery}&rdquo;
+                            </span>
                           </div>
                         )}
-                      </>
-                    )}
+
+                        {/* Optional Preview Catalog Notice */}
+                        {msg.notice && (
+                          <p className="mt-2.5 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E] dark:border-amber-500/35 dark:bg-amber-950/40 dark:text-amber-200">
+                            {msg.notice}
+                          </p>
+                        )}
+                      </div>
+                    </div>
                   </div>
+
+                  {/* Full-Width Video Results Grid: 3-col desktop, 2-col tablet, 1-col mobile */}
+                  {msg.videos && (
+                    <>
+                      {filteredVideos.length > 0 ? (
+                        <div
+                          ref={isLatestTurn ? latestVideoGridRef : undefined}
+                          data-testid="video-results-grid"
+                          className="grid grid-cols-1 gap-5 px-0.5 pt-1 pb-2 md:grid-cols-2 lg:grid-cols-3"
+                        >
+                          {filteredVideos.map((video) => (
+                            <VideoCard key={`${msg.id}-${video.videoId}`} video={video} />
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 text-sm text-[#52525B] dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#CBD5E1]">
+                          <p className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">
+                            {filterMode === 'priority'
+                              ? 'No CHAITHUTECHS247 matches for this specific query.'
+                              : filterMode === 'beginner'
+                                ? 'No Beginner / Crash Course matches in this result set.'
+                                : filterMode === 'indepth'
+                                  ? 'No In-Depth / Full Lecture matches in this result set.'
+                                  : 'No relevant videos found for that query.'}
+                          </p>
+                          <p className="mt-1 text-[#71717A] dark:text-[#94A3B8]">
+                            {filterMode !== 'all'
+                              ? 'Switch back to "All Results" to inspect all returned tutorials.'
+                              : 'Try a clearer subject keyword like "Python beginners", "DBMS normalization", or "Operating Systems".'}
+                          </p>
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
               );
             })}
@@ -603,7 +609,7 @@ export function ChatbotSection({
             {/* Pill Input Box with Embedded Send Button */}
             <form
               onSubmit={handleFormSubmit}
-              className="flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white p-1.5 pl-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/15 dark:border-[#273449] dark:bg-[#111827] dark:focus-within:border-[#93C5FD]"
+              className="flex items-center gap-2 rounded-full border border-[#D4D4D8] bg-white p-1.5 pl-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/20 dark:border-[#334155] dark:bg-[#111827] dark:focus-within:border-[#93C5FD] dark:focus-within:ring-[#93C5FD]/25"
             >
               <label htmlFor="chat-query-input" className="sr-only">
                 Search educational YouTube videos
@@ -626,7 +632,7 @@ export function ChatbotSection({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="btn-3d-primary inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-5 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
+                className="btn-3d-primary inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#2563EB] px-5 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-[#2563EB] dark:focus-visible:outline-[#93C5FD] focus-visible:outline-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>{isLoading ? 'Searching…' : 'Send'}</span>
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />

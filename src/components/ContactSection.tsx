@@ -49,8 +49,8 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-16 border-t border-[#E4E4E7] bg-[#FAFAFA] py-14 sm:py-16 dark:border-[#273449] dark:bg-[#090D16]">
-      <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+    <section id="contact" className="scroll-mt-16 border-t border-[#E4E4E7] bg-[#FAFAFA] py-12 sm:py-14 dark:border-[#273449] dark:bg-[#090D16]">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Organization & Channel Links */}
           <div className="lg:col-span-5">
@@ -131,7 +131,7 @@ export function ContactSection() {
                       if (successMsg) setSuccessMsg(null);
                     }}
                     placeholder="Your name"
-                    className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-2 text-sm text-[#09090B] placeholder:text-[#71717A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15 dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:bg-[#111827]"
+                    className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] px-3.5 py-2 text-sm text-[#09090B] placeholder:text-[#71717A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-[#93C5FD] dark:focus:bg-[#111827] dark:focus:ring-[#93C5FD]/25"
                   />
                 </div>
 
@@ -149,7 +149,7 @@ export function ContactSection() {
                       if (successMsg) setSuccessMsg(null);
                     }}
                     placeholder="you@example.com"
-                    className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-2 text-sm text-[#09090B] placeholder:text-[#71717A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15 dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:bg-[#111827]"
+                    className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] px-3.5 py-2 text-sm text-[#09090B] placeholder:text-[#71717A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-[#93C5FD] dark:focus:bg-[#111827] dark:focus:ring-[#93C5FD]/25"
                   />
                 </div>
               </div>
@@ -168,7 +168,7 @@ export function ContactSection() {
                     if (successMsg) setSuccessMsg(null);
                   }}
                   placeholder="Share feedback, tutorial topic requests, or internship questions..."
-                  className="mt-1.5 w-full rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] px-3.5 py-2.5 text-sm text-[#09090B] placeholder:text-[#71717A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/15 dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:bg-[#111827]"
+                  className="mt-1.5 w-full rounded-xl border border-[#D4D4D8] bg-[#FAFAFA] px-3.5 py-2.5 text-sm text-[#09090B] placeholder:text-[#71717A] focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8] dark:focus:border-[#93C5FD] dark:focus:bg-[#111827] dark:focus:ring-[#93C5FD]/25"
                 />
               </div>
 
@@ -196,7 +196,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-3d-primary inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2 whitespace-nowrap cursor-pointer"
+                  className="btn-3d-primary inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#2563EB] px-5 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-[#2563EB] dark:focus-visible:outline-[#93C5FD] focus-visible:outline-offset-2 whitespace-nowrap cursor-pointer"
                 >
                   <span>{submitting ? 'Sending…' : 'Send Message'}</span>
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />

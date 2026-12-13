@@ -33,9 +33,9 @@ export function VideoCard({ video }: VideoCardProps) {
   const activeThumbnailUrl = thumbnailCandidates[attemptIndex];
 
   return (
-    <article className="card-3d group flex flex-col overflow-hidden rounded-[14px] border border-[#D4D4D8] bg-white dark:border-[#334155] dark:bg-[#111827]">
+    <article className="card-3d group flex flex-col overflow-hidden rounded-2xl border border-[#D4D4D8] bg-white hover:border-[#A1A1AA] dark:border-[#334155] dark:bg-[#111827] dark:hover:border-[#475569]">
       {/* 16:9 Rounded (10px) Thumbnail Container */}
-      <div className="p-2 pb-0">
+      <div className="p-2.5 pb-0">
         <div className="relative aspect-video w-full overflow-hidden rounded-[10px] border border-[#E4E4E7] bg-[#F4F4F5] dark:border-[#273449] dark:bg-[#1E293B]">
           {activeThumbnailUrl ? (
             <img
@@ -57,7 +57,7 @@ export function VideoCard({ video }: VideoCardProps) {
             <span
               data-testid="video-duration-badge"
               aria-label={`Duration ${video.duration}`}
-              className="absolute right-2 bottom-2 rounded-md bg-[#09090B]/85 px-1.5 py-0.5 text-[11px] font-semibold tracking-tight text-white tabular-nums"
+              className="absolute right-2 bottom-2 rounded-md bg-[#09090B]/88 px-1.5 py-0.5 text-[11px] font-semibold tracking-tight text-white tabular-nums"
             >
               {video.duration}
             </span>
@@ -68,7 +68,7 @@ export function VideoCard({ video }: VideoCardProps) {
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-4">
         {/* Priority Badge or Muted Tutorial Kicker */}
-        <div className="mb-2">
+        <div className="mb-2 flex min-h-[24px] items-center">
           {video.isPriorityChannel ? (
             <span className="badge-3d-emerald inline-flex items-center rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-semibold text-[#047857] dark:border-[#10B981]/45 dark:bg-[#059669]/20 dark:text-[#6EE7B7]">
               CHAITHUTECHS247 · Priority
@@ -80,7 +80,7 @@ export function VideoCard({ video }: VideoCardProps) {
           )}
         </div>
 
-        <h3 className="font-display line-clamp-2 text-[15px] font-semibold leading-snug text-[#09090B] dark:text-[#F8FAFC]">
+        <h3 className="font-display line-clamp-2 min-h-[41px] text-[15px] font-semibold leading-[1.36] text-[#09090B] dark:text-[#F8FAFC]">
           {video.title}
         </h3>
 
@@ -97,16 +97,16 @@ export function VideoCard({ video }: VideoCardProps) {
           <span>{formatPublishedDate(video.publishedAt)}</span>
         </div>
 
-        <p className="mt-2.5 line-clamp-2 flex-1 text-[13px] leading-relaxed text-[#52525B] dark:text-[#CBD5E1]">
+        <p className="mt-2.5 line-clamp-2 min-h-[39px] flex-1 text-[13px] leading-[1.5] text-[#52525B] dark:text-[#CBD5E1]">
           {truncateText(video.description, 125)}
         </p>
 
-        <div className="mt-4 pt-3 border-t border-[#F4F4F5] dark:border-[#273449]">
+        <div className="mt-4 border-t border-[#F4F4F5] pt-3 dark:border-[#273449]">
           <a
             href={video.watchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2 whitespace-nowrap ${
+            className={`inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-[#2563EB] dark:focus-visible:outline-[#93C5FD] focus-visible:outline-offset-2 whitespace-nowrap ${
               video.isPriorityChannel
                 ? 'btn-3d-primary bg-[#2563EB] text-white hover:bg-[#1D4ED8]'
                 : 'btn-3d-secondary border border-[#D4D4D8] bg-white text-[#09090B] hover:border-[#2563EB] hover:text-[#2563EB] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:border-[#93C5FD] dark:hover:text-[#93C5FD]'

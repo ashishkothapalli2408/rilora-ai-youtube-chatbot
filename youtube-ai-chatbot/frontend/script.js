@@ -644,6 +644,14 @@ if (feedbackForm && feedbackStatus) {
   });
 }
 
+const GITHUB_REPO_URL = "https://github.com/ashishkothapalli2408/rilora-ai-youtube-chatbot";
+document.querySelectorAll(`a[href="${GITHUB_REPO_URL}"]`).forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.open(GITHUB_REPO_URL, "_blank", "noopener,noreferrer");
+  });
+});
+
 initTheme();
 renderRecentSearches();
 initChat();
