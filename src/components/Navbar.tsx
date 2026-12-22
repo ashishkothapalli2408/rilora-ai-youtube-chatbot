@@ -57,7 +57,7 @@ export function Navbar({ onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E4E4E7] bg-[#FAFAFA]/90 backdrop-blur-md dark:border-[#273449] dark:bg-[#0B1120]/92">
+    <header className="sticky top-0 z-40 border-b border-[#E4E4E7]/80 bg-[#FAFAFA]/78 backdrop-blur-md dark:border-[#273449]/80 dark:bg-[#0B1120]/78">
       <div className="mx-auto flex h-[62px] max-w-[1160px] items-center justify-between gap-3 sm:gap-8 px-3 sm:px-6">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a

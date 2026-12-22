@@ -568,14 +568,83 @@ body.dark-theme .theme-toggle-btn {
   color: var(--link-accent);
 }
 
+/* Global Fixed Full-Viewport Multi-Layer Starfield */
+.starfield-wrapper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #EFF6FF 0%, #FAFAFA 52%, #F3F6FB 100%);
+}
+
+body.dark-theme .starfield-wrapper {
+  background: linear-gradient(180deg, #0E1A33 0%, #090D16 55%, #0B1222 100%);
+}
+
+.starfield-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+main,
+.chatbot-section,
+.about-section,
+.contact-section,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.chatbot-section {
+  background: rgba(250, 250, 250, 0.32);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+body.dark-theme .chatbot-section {
+  background: rgba(9, 13, 22, 0.32);
+}
+
 /* 2. Compact 3D Editorial Hero Banner */
 .hero {
-  background: var(--surface-low);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: transparent;
   border-bottom: 1px solid var(--border);
-  padding: 28px 0 24px;
+  padding: 44px 0 40px;
+}
+
+.hero-readability-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 44% 68% at 50% 50%,
+    rgba(250, 250, 250, 0.78) 0%,
+    rgba(250, 250, 250, 0.40) 54%,
+    rgba(250, 250, 250, 0) 100%
+  );
+}
+
+body.dark-theme .hero-readability-scrim {
+  background: radial-gradient(
+    ellipse 44% 68% at 50% 50%,
+    rgba(9, 13, 22, 0.76) 0%,
+    rgba(9, 13, 22, 0.38) 54%,
+    rgba(9, 13, 22, 0) 100%
+  );
 }
 
 .hero-centered {
+  position: relative;
+  z-index: 1;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -743,10 +812,16 @@ body.dark-theme .theme-toggle-btn {
 }
 
 .chat-shell {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-strong);
   border-radius: 16px;
   overflow: hidden;
+}
+
+body.dark-theme .chat-shell {
+  background: rgba(17, 24, 39, 0.74);
 }
 
 .chat-messages {
@@ -793,7 +868,9 @@ body.dark-theme .theme-toggle-btn {
 }
 
 .msg-assistant {
-  background: var(--surface-low);
+  background: rgba(250, 250, 250, 0.74);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 1px solid var(--border);
   color: var(--text);
   padding: 16px 18px;
@@ -801,6 +878,10 @@ body.dark-theme .theme-toggle-btn {
   font-size: 14px;
   line-height: 21px;
   box-shadow: inset 0 1px 0 var(--inset-highlight-soft);
+}
+
+body.dark-theme .msg-assistant {
+  background: rgba(15, 23, 42, 0.72);
 }
 
 .analysis-meta {
@@ -887,7 +968,9 @@ body.dark-theme .theme-toggle-btn {
 }
 
 .video-card {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-strong);
   border-radius: 16px;
   padding: 14px;
@@ -896,6 +979,10 @@ body.dark-theme .theme-toggle-btn {
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
+}
+
+body.dark-theme .video-card {
+  background: rgba(17, 24, 39, 0.76);
 }
 
 .thumb-wrap {
@@ -1068,18 +1155,28 @@ body.dark-theme .theme-toggle-btn {
 /* 5. Composer, Recent Chips & Prompt Input */
 .chat-composer {
   border-top: 1px solid var(--border);
-  background: var(--surface);
+  background: rgba(250, 250, 250, 0.74);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   padding: 18px 24px 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
+body.dark-theme .chat-composer {
+  background: rgba(15, 23, 42, 0.72);
+}
+
 .recent-searches-bar {
   padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: var(--surface-low);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+body.dark-theme .recent-searches-bar {
+  background: rgba(17, 24, 39, 0.74);
 }
 
 .recent-header {
@@ -1249,8 +1346,14 @@ body.dark-theme .theme-toggle-btn {
 /* 6. About 4-Column 3D Feature Grid */
 .about-section {
   padding: 48px 0;
-  background: var(--surface-low);
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border-top: 1px solid var(--border);
+}
+
+body.dark-theme .about-section {
+  background: rgba(15, 23, 42, 0.45);
 }
 
 .about-header {
@@ -1315,13 +1418,19 @@ body.dark-theme .theme-toggle-btn {
 }
 
 .feature-card {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+body.dark-theme .feature-card {
+  background: rgba(17, 24, 39, 0.76);
 }
 
 .feature-icon {
@@ -1358,8 +1467,14 @@ body.dark-theme .theme-toggle-btn {
 /* 7. Contact & Structured Footer */
 .contact-section {
   padding: 48px 0;
-  background: var(--bg);
+  background: rgba(250, 250, 250, 0.38);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   border-top: 1px solid var(--border);
+}
+
+body.dark-theme .contact-section {
+  background: rgba(9, 13, 22, 0.40);
 }
 
 .contact-section h2 {
@@ -1385,7 +1500,9 @@ body.dark-theme .theme-toggle-btn {
 }
 
 .contact-card-link {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
@@ -1394,6 +1511,10 @@ body.dark-theme .theme-toggle-btn {
   gap: 16px;
   text-decoration: none;
   color: var(--text);
+}
+
+body.dark-theme .contact-card-link {
+  background: rgba(17, 24, 39, 0.76);
 }
 
 .contact-card-icon {
@@ -1442,10 +1563,16 @@ body.dark-theme .theme-toggle-btn {
 }
 
 .feedback-panel {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
+}
+
+body.dark-theme .feedback-panel {
+  background: rgba(17, 24, 39, 0.76);
 }
 
 .feedback-panel h3 {
@@ -1523,9 +1650,15 @@ body.dark-theme .theme-toggle-btn {
 
 .footer {
   padding: 32px 0;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--text);
   border-top: 1px solid var(--border);
+}
+
+body.dark-theme .footer {
+  background: rgba(2, 6, 23, 0.84);
 }
 
 .footer-inner {

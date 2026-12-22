@@ -31,6 +31,9 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div id="starfield-wrapper" class="starfield-wrapper" aria-hidden="true">
+      <canvas id="starfield-canvas" class="starfield-canvas"></canvas>
+    </div>
     <header class="navbar">
       <div class="container nav-inner">
         <a href="#home" class="brand">
@@ -88,6 +91,7 @@
 
     <main>
       <section id="home" class="hero">
+        <div class="hero-readability-scrim" aria-hidden="true"></div>
         <div class="container hero-centered">
           <p class="eyebrow hero-badge-3d">RILORA DIGITAL SOLUTIONS · Educational AI Search</p>
           <h1>Discover the Best YouTube Videos with AI</h1>
@@ -363,6 +367,6 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script defer src="script.js"></script>
   </body>
 </html>

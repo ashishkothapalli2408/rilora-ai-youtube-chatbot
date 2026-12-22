@@ -276,7 +276,7 @@ export function ChatbotSection({
   const hasConversation = messages.length > 1 || isLoading;
 
   return (
-    <section id="chatbot" className="scroll-mt-16 pt-2 pb-12 sm:pb-14">
+    <section id="chatbot" className="relative z-[1] scroll-mt-16 bg-[#FAFAFA]/32 pt-6 pb-12 backdrop-blur-[2px] sm:pb-14 dark:bg-[#090D16]/32">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         {/* Workspace Toolbar Header */}
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -361,7 +361,7 @@ export function ChatbotSection({
         </div>
 
         {/* Main Elevated Card */}
-        <div className="surface-3d-panel overflow-hidden rounded-2xl border border-[#D4D4D8] bg-white dark:border-[#334155] dark:bg-[#111827]">
+        <div className="surface-3d-panel glass-panel overflow-hidden rounded-2xl border border-[#D4D4D8]/90 dark:border-[#334155]/90">
           {/* Chat Transcript Area */}
           <div
             ref={transcriptContainerRef}
@@ -417,8 +417,8 @@ export function ChatbotSection({
                       <div
                         className={`rounded-2xl rounded-tl-sm border px-4 py-3 text-sm leading-relaxed ${
                           msg.error
-                            ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B] dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-200'
-                            : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#09090B] dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#F8FAFC]'
+                            ? 'border-[#FECACA] bg-[#FEF2F2]/90 text-[#991B1B] dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-200'
+                            : 'glass-panel-soft border-[#E4E4E7]/90 text-[#09090B] dark:border-[#273449]/90 dark:text-[#F8FAFC]'
                         }`}
                       >
                         {msg.error ? (
@@ -479,7 +479,7 @@ export function ChatbotSection({
                           ))}
                         </div>
                       ) : (
-                        <div className="rounded-xl border border-[#E4E4E7] bg-[#FAFAFA] p-5 text-sm text-[#52525B] dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#CBD5E1]">
+                        <div className="glass-panel-soft rounded-xl border border-[#E4E4E7]/90 p-5 text-sm text-[#52525B] dark:border-[#273449]/90 dark:text-[#CBD5E1]">
                           <p className="font-semibold text-[#09090B] dark:text-[#F8FAFC]">
                             {filterMode === 'priority'
                               ? 'No CHAITHUTECHS247 matches for this specific query.'
@@ -511,7 +511,7 @@ export function ChatbotSection({
                 >
                   <Bot className="h-4 w-4" />
                 </div>
-                <div className="rounded-2xl rounded-tl-sm border border-[#E4E4E7] bg-[#FAFAFA] px-4 py-3 text-sm text-[#52525B] dark:border-[#273449] dark:bg-[#0F172A] dark:text-[#CBD5E1]">
+                <div className="glass-panel-soft rounded-2xl rounded-tl-sm border border-[#E4E4E7]/90 px-4 py-3 text-sm text-[#52525B] dark:border-[#273449]/90 dark:text-[#CBD5E1]">
                   <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1" aria-hidden="true">
                       <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#2563EB] [animation-delay:-0.3s]" />
@@ -528,12 +528,12 @@ export function ChatbotSection({
           </div>
 
           {/* Bottom Prompt Composer */}
-          <div className="border-t border-[#E4E4E7] bg-[#FAFAFA] p-4 sm:p-5 dark:border-[#273449] dark:bg-[#0F172A]">
+          <div className="glass-panel-soft border-t border-[#E4E4E7]/85 p-4 sm:p-5 dark:border-[#273449]/85">
             {/* Compact Collapsible Session Search History */}
             {recentSearches.length > 0 && (
               <div
                 data-testid="recent-searches-bar"
-                className="mb-3 rounded-xl border border-[#E4E4E7] bg-white px-3.5 py-2 dark:border-[#273449] dark:bg-[#111827]"
+                className="glass-card mb-3 rounded-xl border border-[#E4E4E7]/90 px-3.5 py-2 dark:border-[#273449]/90"
               >
                 <div className="flex items-center justify-between gap-2">
                   <button
@@ -609,7 +609,7 @@ export function ChatbotSection({
             {/* Pill Input Box with Embedded Send Button */}
             <form
               onSubmit={handleFormSubmit}
-              className="flex items-center gap-2 rounded-full border border-[#D4D4D8] bg-white p-1.5 pl-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB]/20 dark:border-[#334155] dark:bg-[#111827] dark:focus-within:border-[#93C5FD] dark:focus-within:ring-[#93C5FD]/25"
+              className="flex items-center gap-2 rounded-full border border-[#D4D4D8] bg-white/90 p-1.5 pl-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all focus-within:border-[#2563EB] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#2563EB]/20 dark:border-[#334155] dark:bg-[#111827]/90 dark:focus-within:border-[#93C5FD] dark:focus-within:bg-[#111827] dark:focus-within:ring-[#93C5FD]/25"
             >
               <label htmlFor="chat-query-input" className="sr-only">
                 Search educational YouTube videos

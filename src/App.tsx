@@ -10,6 +10,7 @@ import { ChatbotSection } from './components/ChatbotSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { StarfieldBackground } from './components/StarfieldBackground';
 
 export default function App() {
   const [focusInputSignal, setFocusInputSignal] = useState(0);
@@ -39,9 +40,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#09090B] dark:bg-[#090D16] dark:text-[#F8FAFC] flex flex-col transition-colors duration-200">
+    <div className="relative min-h-screen bg-transparent text-[#09090B] dark:text-[#F8FAFC] flex flex-col transition-colors duration-200">
+      <StarfieldBackground />
       <Navbar />
-      <main className="flex-1">
+      <main className="relative z-[1] flex-1">
         <HeroSection
           onGetStarted={handleGetStarted}
           onExploreVideos={handleExploreVideos}

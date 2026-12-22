@@ -33,7 +33,7 @@ export function VideoCard({ video }: VideoCardProps) {
   const activeThumbnailUrl = thumbnailCandidates[attemptIndex];
 
   return (
-    <article className="card-3d group flex flex-col overflow-hidden rounded-2xl border border-[#D4D4D8] bg-white hover:border-[#A1A1AA] dark:border-[#334155] dark:bg-[#111827] dark:hover:border-[#475569]">
+    <article className="card-3d glass-card group flex flex-col overflow-hidden rounded-2xl border border-[#D4D4D8]/90 hover:border-[#A1A1AA] dark:border-[#334155]/90 dark:hover:border-[#475569]">
       {/* 16:9 Rounded (10px) Thumbnail Container */}
       <div className="p-2.5 pb-0">
         <div className="relative aspect-video w-full overflow-hidden rounded-[10px] border border-[#E4E4E7] bg-[#F4F4F5] dark:border-[#273449] dark:bg-[#1E293B]">

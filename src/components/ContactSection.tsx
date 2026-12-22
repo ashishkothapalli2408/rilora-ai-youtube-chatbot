@@ -49,7 +49,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-16 border-t border-[#E4E4E7] bg-[#FAFAFA] py-12 sm:py-14 dark:border-[#273449] dark:bg-[#090D16]">
+    <section id="contact" className="relative z-[1] scroll-mt-16 border-t border-[#E4E4E7]/70 bg-[#FAFAFA]/38 py-12 backdrop-blur-[3px] sm:py-14 dark:border-[#273449]/75 dark:bg-[#090D16]/40">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Organization & Channel Links */}
@@ -114,7 +114,7 @@ export function ContactSection() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="surface-3d-panel rounded-2xl border border-[#D4D4D8] bg-white p-6 dark:border-[#334155] dark:bg-[#111827] sm:p-7 space-y-5"
+              className="surface-3d-panel glass-panel rounded-2xl border border-[#D4D4D8]/90 p-6 dark:border-[#334155]/90 sm:p-7 space-y-5"
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>

@@ -626,6 +626,7 @@ if (themeToggleBtn) {
     const isDark = document.body.classList.toggle("dark-theme");
     const nextTheme = isDark ? "dark" : "light";
     syncThemeUI(isDark);
+    syncHeroVantaTheme(isDark);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch (_err) {
@@ -652,6 +653,216 @@ document.querySelectorAll(`a[href="${GITHUB_REPO_URL}"]`).forEach((link) => {
   });
 });
 
+const STARFIELD_MARGIN = 48;
+const STAR_LAYERS = [
+  { name: "far", radiusMin: 0.75, radiusMax: 1.35, driftSpeed: 6, twinkleSpeedMin: 0.65, twinkleSpeedMax: 1.35, parallaxFactor: 10, alphaMin: 0.22, alphaMax: 0.56, countRatio: 0.52, hasGlint: false },
+  { name: "mid", radiusMin: 1.25, radiusMax: 2.05, driftSpeed: 12, twinkleSpeedMin: 1.05, twinkleSpeedMax: 2.0, parallaxFactor: 24, alphaMin: 0.36, alphaMax: 0.78, countRatio: 0.32, hasGlint: false },
+  { name: "near", radiusMin: 1.85, radiusMax: 2.95, driftSpeed: 21, twinkleSpeedMin: 1.45, twinkleSpeedMax: 2.65, parallaxFactor: 42, alphaMin: 0.52, alphaMax: 0.96, countRatio: 0.16, hasGlint: true },
+];
+const LIGHT_STAR_COLORS = ["37, 99, 235", "67, 56, 202", "59, 130, 246", "5, 150, 105"];
+const DARK_STAR_COLORS = ["248, 250, 252", "219, 234, 254", "147, 197, 253", "110, 231, 183"];
+
+let starfieldDrawFn = null;
+
+function syncHeroVantaTheme(_isDark) {
+  if (typeof starfieldDrawFn === "function") {
+    starfieldDrawFn();
+  }
+}
+
+function wrapStarCoord(value, max) {
+  const span = Math.max(1, max + STARFIELD_MARGIN * 2);
+  let shifted = (value + STARFIELD_MARGIN) % span;
+  if (shifted < 0) shifted += span;
+  return shifted - STARFIELD_MARGIN;
+}
+
+function initGlobalStarfield() {
+  const canvas = document.getElementById("starfield-canvas");
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const motionQuery =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
+
+  let reducedMotion = motionQuery ? motionQuery.matches : false;
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  let stars = [];
+  let rafId = 0;
+  let lastTime = 0;
+  const targetParallax = { x: 0, y: 0 };
+  let currentParallax = { x: 0, y: 0 };
+
+  function pickLayer(roll) {
+    let acc = 0;
+    for (let i = 0; i < STAR_LAYERS.length; i += 1) {
+      acc += STAR_LAYERS[i].countRatio;
+      if (roll <= acc) return STAR_LAYERS[i];
+    }
+    return STAR_LAYERS[STAR_LAYERS.length - 1];
+  }
+
+  function buildStars() {
+    width = Math.max(1, window.innerWidth);
+    height = Math.max(1, window.innerHeight);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.max(70, Math.min(185, Math.round((width * height) / 8200)));
+    const spanX = width + STARFIELD_MARGIN * 2;
+    const spanY = height + STARFIELD_MARGIN * 2;
+    stars = [];
+    for (let i = 0; i < count; i += 1) {
+      const layer = pickLayer(Math.random());
+      const colorRoll = Math.random();
+      const colorIndex = colorRoll > 0.86 ? 3 : Math.floor(Math.random() * 3);
+      stars.push({
+        x: Math.random() * spanX - STARFIELD_MARGIN,
+        y: Math.random() * spanY - STARFIELD_MARGIN,
+        radius: layer.radiusMin + Math.random() * (layer.radiusMax - layer.radiusMin),
+        layer: layer.name,
+        driftSpeed: layer.driftSpeed * (0.85 + Math.random() * 0.35),
+        twinkleSpeed: layer.twinkleSpeedMin + Math.random() * (layer.twinkleSpeedMax - layer.twinkleSpeedMin),
+        twinklePhase: Math.random() * Math.PI * 2,
+        parallaxFactor: layer.parallaxFactor,
+        alphaMin: layer.alphaMin,
+        alphaMax: layer.alphaMax,
+        colorIndex,
+        hasGlint: layer.hasGlint && Math.random() > 0.45,
+      });
+    }
+  }
+
+  function drawFrame() {
+    ctx.clearRect(0, 0, width, height);
+    const isDark = document.body.classList.contains("dark-theme");
+    const palette = isDark ? DARK_STAR_COLORS : LIGHT_STAR_COLORS;
+    const ox = reducedMotion ? 0 : currentParallax.x;
+    const oy = reducedMotion ? 0 : currentParallax.y;
+
+    for (let i = 0; i < stars.length; i += 1) {
+      const s = stars[i];
+      const px = wrapStarCoord(s.x + ox * s.parallaxFactor, width);
+      const py = wrapStarCoord(s.y + oy * s.parallaxFactor, height);
+      if (px < -10 || px > width + 10 || py < -10 || py > height + 10) continue;
+
+      const alpha = reducedMotion
+        ? (s.alphaMin + s.alphaMax) * 0.52
+        : (() => {
+            const wave = 0.5 + 0.5 * Math.sin(s.twinklePhase);
+            const eased = wave * wave * (3 - 2 * wave);
+            return s.alphaMin + eased * (s.alphaMax - s.alphaMin);
+          })();
+      const rgb = palette[s.colorIndex] || palette[0];
+
+      if (s.layer !== "far") {
+        ctx.beginPath();
+        ctx.arc(px, py, s.radius * (s.layer === "near" ? 2.6 : 1.9), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${(alpha * (isDark ? 0.22 : 0.14)).toFixed(3)})`;
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(px, py, s.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+      ctx.fill();
+
+      if (s.hasGlint && alpha > (isDark ? 0.72 : 0.62)) {
+        const arm = s.radius * 3.1;
+        ctx.strokeStyle = `rgba(${rgb}, ${(alpha * (isDark ? 0.52 : 0.36)).toFixed(3)})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(px - arm, py);
+        ctx.lineTo(px + arm, py);
+        ctx.moveTo(px, py - arm);
+        ctx.lineTo(px, py + arm);
+        ctx.stroke();
+      }
+    }
+  }
+
+  starfieldDrawFn = drawFrame;
+
+  function tick(now) {
+    if (reducedMotion) {
+      currentParallax = { x: 0, y: 0 };
+      drawFrame();
+      rafId = 0;
+      return;
+    }
+    const dt = Math.min(lastTime ? (now - lastTime) / 1000 : 1 / 60, 0.1);
+    lastTime = now;
+    const smooth = 1 - Math.exp(-3.8 * dt);
+    currentParallax.x += (targetParallax.x - currentParallax.x) * smooth;
+    currentParallax.y += (targetParallax.y - currentParallax.y) * smooth;
+
+    for (let i = 0; i < stars.length; i += 1) {
+      const s = stars[i];
+      s.y = wrapStarCoord(s.y - s.driftSpeed * dt, height);
+      s.twinklePhase = (s.twinklePhase + s.twinkleSpeed * dt) % (Math.PI * 2);
+    }
+
+    drawFrame();
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (reducedMotion) {
+      targetParallax.x = 0;
+      targetParallax.y = 0;
+      currentParallax = { x: 0, y: 0 };
+      drawFrame();
+      return;
+    }
+    lastTime = 0;
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  window.addEventListener("resize", () => {
+    buildStars();
+    drawFrame();
+  });
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+      if (reducedMotion) return;
+      targetParallax.x = Math.max(-1, Math.min(1, (event.clientX / width) * 2 - 1));
+      targetParallax.y = Math.max(-1, Math.min(1, (event.clientY / height) * 2 - 1));
+    },
+    { passive: true }
+  );
+  const resetParallax = () => {
+    targetParallax.x = 0;
+    targetParallax.y = 0;
+  };
+  document.addEventListener("mouseleave", resetParallax);
+  window.addEventListener("blur", resetParallax);
+  window.addEventListener("mouseout", (event) => {
+    if (!event.relatedTarget) resetParallax();
+  });
+  if (motionQuery && typeof motionQuery.addEventListener === "function") {
+    motionQuery.addEventListener("change", (event) => {
+      reducedMotion = event.matches;
+      startLoop();
+    });
+  }
+
+  buildStars();
+  startLoop();
+}
+
 initTheme();
+initGlobalStarfield();
 renderRecentSearches();
 initChat();

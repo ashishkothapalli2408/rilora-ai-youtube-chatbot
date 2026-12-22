@@ -29,7 +29,7 @@ export function AboutSection() {
   ];
 
   return (
-    <section id="about" className="scroll-mt-16 border-t border-[#E4E4E7] bg-white py-12 sm:py-14 dark:border-[#273449] dark:bg-[#0F172A]">
+    <section id="about" className="relative z-[1] scroll-mt-16 border-t border-[#E4E4E7]/70 bg-white/42 py-12 backdrop-blur-[4px] sm:py-14 dark:border-[#273449]/75 dark:bg-[#0F172A]/45">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
@@ -63,7 +63,7 @@ export function AboutSection() {
             return (
               <div
                 key={feature.title}
-                className="card-3d flex flex-col rounded-2xl border border-[#D4D4D8] bg-[#FAFAFA] p-5 hover:border-[#A1A1AA] dark:border-[#334155] dark:bg-[#111827] dark:hover:border-[#475569]"
+                className="card-3d glass-card flex flex-col rounded-2xl border border-[#D4D4D8]/90 p-5 hover:border-[#A1A1AA] dark:border-[#334155]/90 dark:hover:border-[#475569]"
               >
                 <div className="icon-block-3d mb-3.5 flex h-9 w-9 items-center justify-center rounded-xl border border-[#D4D4D8] bg-white text-[#2563EB] dark:border-[#3B4C66] dark:bg-[#1E293B] dark:text-[#93C5FD]">
                   <Icon className="h-4 w-4" aria-hidden="true" />
